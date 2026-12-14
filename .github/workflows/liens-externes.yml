@@ -1,0 +1,25 @@
+name: Liens externes
+
+# Contrôle hebdomadaire des sources institutionnelles (FFB, CAPEB, Insee, Bpifrance…).
+# Non bloquant : un site public peut être momentanément indisponible ou refuser les robots.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 2 --timeout 30
+            --exclude-path tests --exclude-path docs
+            --exclude 'fonts.googleapis.com' --exclude 'fonts.gstatic.com'
+            './**/*.html'
+          fail: false

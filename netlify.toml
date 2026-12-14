@@ -1,2 +1,13 @@
+# Site statique : aucune commande de build, aucune fonction, aucun secret.
+# Les tests vivent dans tests/ avec leur propre package.json : Netlify n'installe rien à la racine.
 [build]
   publish = "."
+
+# En-têtes de sécurité de base (la politique CSP sera ajoutée quand les styles et scripts en ligne auront été extraits).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"

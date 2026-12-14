@@ -1,0 +1,15 @@
+{
+  "name": "entrepreneurship-lab-btp-tests",
+  "private": true,
+  "description": "Tests automatisés du site statique (lot 0). Isolés dans tests/ pour que Netlify ne publie ni n'installe rien.",
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "links": "node tools/check-links.mjs",
+    "test": "npm run links && playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
