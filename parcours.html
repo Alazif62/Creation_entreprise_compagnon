@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<title>Parcours • Portail Entrepreneuriat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root{--c-primary:#8B5A3C;--c-bg:#FDFBF7}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Work Sans',sans-serif;line-height:1.7;color:#2A2520;background:var(--c-bg);padding-top:80px}
+        .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(253,251,247,0.95);border-bottom:1px solid #D4C9B8;padding:1rem 0}
+        .container{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+        .navbar .container{display:flex;justify-content:space-between;align-items:center}
+        .logo-mark{width:48px;height:48px;background:linear-gradient(135deg,#8B5A3C,#C17A3D);border-radius:8px;position:relative}
+        .logo-mark::before,.logo-mark::after{content:'';position:absolute;top:50%;left:50%;width:60%;height:2px;background:white}
+        .logo-mark::before{transform:translate(-50%,-50%) rotate(45deg)}
+        .logo-mark::after{transform:translate(-50%,-50%) rotate(-45deg)}
+        .brand-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;margin-left:1rem}
+        .nav-menu{display:flex;gap:2.5rem;list-style:none}
+        .nav-menu a{font-weight:500;color:#5A534E;text-decoration:none}
+        .nav-menu a:hover,.nav-menu a.active{color:var(--c-primary)}
+        h1{font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:var(--c-primary);margin:3rem 0 1.5rem;text-align:center}
+        .intro{text-align:center;font-size:1.2rem;color:#5A534E;max-width:800px;margin:0 auto 4rem}
+        .timeline{position:relative;padding-left:60px;max-width:900px;margin:0 auto}
+        .timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#8B5A3C,#C17A3D)}
+        .timeline-item{position:relative;margin-bottom:3rem;background:white;padding:2rem;border-radius:12px;border:1px solid #D4C9B8;transition:all 0.3s}
+        .timeline-item:hover{border-color:var(--c-primary);box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+        .timeline-marker{position:absolute;left:-48px;top:0;width:40px;height:40px;background:white;border:3px solid var(--c-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--c-primary)}
+        .timeline-item h3{font-family:'Cormorant Garamond',serif;font-size:1.75rem;color:var(--c-primary);margin-bottom:0.5rem}
+        .timeline-item p{color:#5A534E;margin-bottom:1rem}
+        .timeline-item a{display:inline-block;color:var(--c-primary);font-weight:600;text-decoration:none;margin-top:0.5rem}
+        .timeline-item a:hover{text-decoration:underline}
+        @media(max-width:768px){.nav-menu{display:none}h1{font-size:2.5rem}.timeline{padding-left:0}.timeline::before{display:none}.timeline-marker{position:relative;left:0;margin-bottom:1rem}}
+    </style>
+<style>.nav-menu{gap:1.15rem!important;flex-wrap:wrap}@media(max-width:768px){.navbar{position:static!important}.navbar .container{flex-wrap:wrap;gap:8px}.nav-menu{display:flex!important;gap:10px!important;font-size:.85rem}body{padding-top:0!important}}</style></head>
+<body>
+<nav class="navbar">
+<div class="container">
+<div style="display:flex;align-items:center">
+<div class="logo-mark"></div>
+<span class="brand-title">Entrepreneuriat</span>
+</div>
+<ul class="nav-menu">
+<li><a href="./">Accueil</a></li>
+<li><a href="diagnostic.html">Diagnostic</a></li>
+<li><a class="active" href="parcours.html">Parcours</a></li>
+<li><a href="ressources.html">Ressources</a></li>
+<li><a href="temoignages.html">Témoignages</a></li>
+<li><a href="atelier-projet.html">Mon dossier</a></li><li><a href="soutenance.html">Mon oral</a></li></ul>
+</div>
+ <a href="veille-btp.html">Veille BTP</a> <a href="evaluation.html">Évaluation USBT93</a></nav>
+<div class="container">
+<h1>Le Parcours en 6 Phases</h1><div style="border:2px solid #8B5A3C;border-radius:12px;padding:1.25rem;margin:1.5rem auto;max-width:900px;background:#F5F0E8;color:#2A2520"><strong>Votre projet, votre dossier, votre soutenance</strong><p>Construisez progressivement les six parties de votre dossier, puis préparez et imprimez le support oral.</p><p style="display:flex;gap:1rem;flex-wrap:wrap"><a href="atelier-projet.html" style="color:#6B4228;font-weight:700">Mon dossier imprimable</a><a href="soutenance.html" style="color:#6B4228;font-weight:700">Mon support oral</a><a href="methode-cci.html" style="color:#6B4228;font-weight:700">Méthode et ressources CCI</a></p></div>
+<p class="intro">
+            Un parcours progressif et structuré pour vous accompagner de l'idée à l'entreprise pérenne, 
+            avec la rigueur du CNAM et l'éthique des Compagnons.
+        </p>
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-marker">01</div>
+<h3>Idéation &amp; Validation</h3>
+<p><strong>Durée :</strong> 3-4 semaines</p>
+<p>Transformer votre intuition en opportunité concrète. Valider que votre idée répond à un besoin réel du marché.</p>
+<a href="pages/phase1.html">Découvrir la phase 1 →</a>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">02</div>
+<h3>Étude de Marché</h3>
+<p><strong>Durée :</strong> 4-6 semaines</p>
+<p>Analyser votre environnement concurrentiel, identifier vos clients cibles et fixer votre stratégie de prix.</p>
+<a href="pages/phase2.html">Découvrir la phase 2 →</a>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">03</div>
+<h3>Modèle Économique</h3>
+<p><strong>Durée :</strong> 2-3 semaines</p>
+<p>Construire votre proposition de valeur et structurer vos sources de revenus avec le Business Model Canvas.</p>
+<a href="pages/phase3.html">Découvrir la phase 3 →</a>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">04</div>
+<h3>Juridique &amp; Administratif</h3>
+<p><strong>Durée :</strong> 2-3 semaines</p>
+<p>Choisir votre forme juridique, protéger votre savoir-faire et comprendre vos obligations réglementaires.</p>
+<a href="pages/phase4.html">Découvrir la phase 4 →</a>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">05</div>
+<h3>Prévisionnel Financier</h3>
+<p><strong>Durée :</strong> 3-4 semaines</p>
+<p>Établir vos projections sur 3 ans, anticiper votre trésorerie et identifier vos sources de financement.</p>
+<a href="pages/phase5.html">Découvrir la phase 5 →</a>
+</div>
+<div class="timeline-item">
+<div class="timeline-marker">06</div>
+<h3>Lancement &amp; Pilotage</h3>
+<p><strong>Durée :</strong> En continu</p>
+<p>Lancer votre activité, communiquer efficacement et piloter avec des indicateurs adaptés à votre métier.</p>
+<a href="pages/phase6.html">Découvrir la phase 6 →</a>
+</div>
+</div>
+<p style="text-align:center;margin:4rem 0;color:#8B837C">
+            Besoin d'aide ? <a href="mailto:frederic.durand@edu-baudimont.com" style="color:var(--c-primary);font-weight:600">Contactez-nous</a>
+</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diagnostic • Portail Entrepreneuriat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root{--color-primary:#8B5A3C;--color-bg:#FDFBF7;--color-text:#2A2520;--font-display:'Cormorant Garamond',serif;--font-body:'Work Sans',sans-serif}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:var(--font-body);line-height:1.7;color:var(--color-text);background:var(--color-bg);padding-top:80px}
+        .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(253,251,247,0.95);backdrop-filter:blur(10px);border-bottom:1px solid #D4C9B8;padding:1rem 0}
+        .container{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+        .navbar .container{display:flex;justify-content:space-between;align-items:center}
+        .nav-brand{display:flex;align-items:center;gap:1rem}
+        .logo-mark{width:48px;height:48px;background:linear-gradient(135deg,#8B5A3C,#C17A3D);border-radius:8px;position:relative}
+        .logo-mark::before,.logo-mark::after{content:'';position:absolute;top:50%;left:50%;width:60%;height:2px;background:white}
+        .logo-mark::before{transform:translate(-50%,-50%) rotate(45deg)}
+        .logo-mark::after{transform:translate(-50%,-50%) rotate(-45deg)}
+        .brand-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700}
+        .nav-menu{display:flex;gap:2.5rem;list-style:none}
+        .nav-menu a{font-weight:500;font-size:0.95rem;color:#5A534E;text-decoration:none;transition:color 0.3s}
+        .nav-menu a:hover,.nav-menu a.active{color:var(--color-primary)}
+        h1{font-family:var(--font-display);font-size:3.5rem;color:var(--color-primary);margin:3rem 0 1.5rem;text-align:center}
+        .intro{text-align:center;font-size:1.2rem;color:#5A534E;max-width:800px;margin:0 auto 4rem}
+        .eval-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin:4rem 0}
+        .eval-card{background:#F5F0E8;padding:2rem;border-radius:12px;border:2px solid #D4C9B8;transition:all 0.3s;cursor:pointer;text-decoration:none;color:inherit;display:block}
+        .eval-card:hover{border-color:var(--color-primary);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+        .eval-number{font-family:var(--font-display);font-size:3rem;font-weight:700;color:#D4C9B8;transition:color 0.3s}
+        .eval-card:hover .eval-number{color:var(--color-primary)}
+        .eval-card h3{font-size:1.5rem;color:var(--color-primary);margin:1rem 0 0.5rem}
+        .eval-card p{color:#5A534E}
+        @media(max-width:768px){.nav-menu{display:none}h1{font-size:2.5rem}.eval-grid{grid-template-columns:1fr}}
+    </style>
+<style>.nav-menu{gap:1.15rem!important;flex-wrap:wrap}@media(max-width:768px){.navbar{position:static!important}.navbar .container{flex-wrap:wrap;gap:8px}.nav-menu{display:flex!important;gap:10px!important;font-size:.85rem}body{padding-top:0!important}}</style></head>
+<body>
+<nav class="navbar">
+<div class="container">
+<div class="nav-brand">
+<div class="logo-mark"></div>
+<span class="brand-title">Entrepreneuriat</span>
+</div>
+<ul class="nav-menu">
+<li><a href="./">Accueil</a></li>
+<li><a class="active" href="diagnostic.html">Diagnostic</a></li>
+<li><a href="parcours.html">Parcours</a></li>
+<li><a href="ressources.html">Ressources</a></li>
+<li><a href="temoignages.html">Témoignages</a></li>
+<li><a href="atelier-projet.html">Mon dossier</a></li><li><a href="soutenance.html">Mon oral</a></li></ul>
+</div>
+ <a href="veille-btp.html">Veille BTP</a> <a href="evaluation.html">Évaluation USBT93</a></nav>
+<div class="container">
+<h1>Où en êtes-vous dans votre projet ?</h1>
+<p class="intro">
+            Répondez à ces questions pour identifier la phase de votre parcours entrepreneurial. 
+            Cliquez sur la phase qui correspond à votre situation actuelle.
+        </p>
+<div class="eval-grid">
+<a class="eval-card" href="pages/phase1.html">
+<div class="eval-number">01</div>
+<h3>Idéation</h3>
+<p>J'ai une idée mais je ne sais pas si elle est viable</p>
+<span style="color:var(--color-primary);font-weight:600;margin-top:1rem;display:inline-block">Commencer ici →</span>
+</a>
+<a class="eval-card" href="pages/phase2.html">
+<div class="eval-number">02</div>
+<h3>Validation</h3>
+<p>J'ai validé mon idée et veux comprendre mon marché</p>
+<span style="color:var(--color-primary);font-weight:600;margin-top:1rem;display:inline-block">Commencer ici →</span>
+</a>
+<a class="eval-card" href="pages/phase3.html">
+<div class="eval-number">03</div>
+<h3>Modélisation</h3>
+<p>Je dois construire mon modèle économique</p>
+<span style="color:var(--color-primary);font-weight:600;margin-top:1rem;display:inline-block">Commencer ici →</span>
+</a>
+<a class="eval-card" href="pages/phase4.html">
+<div class="eval-number">04</div>
+<h3>Juridique</h3>
+<p>Je veux choisir ma forme juridique</p>
+<span style="color:var(--color-primary);font-weight:600;margin-top:1rem;display:inline-block">Commencer ici →</span>
+</a>
+<a class="eval-card" href="pages/phase5.html">
+<div class="eval-number">05</div>
+<h3>Prévisionnel</h3>
+<p>Je dois établir mes projections financières</p>
+<span style="color:var(--color-primary);font-weight:600;margin-top:1rem;display:inline-block">Commencer ici →</span>
+</a>
+<a class="eval-card" href="pages/phase6.html">
+<div class="eval-number">06</div>
+<h3>Lancement</h3>
+<p>Je suis prêt à lancer mon activité</p>
+<span style="color:var(--color-primary);font-weight:600;margin-top:1rem;display:inline-block">Commencer ici →</span>
+</a>
+</div>
+<p style="text-align:center;margin:4rem 0;color:#8B837C">
+            Besoin d'aide ? <a href="mailto:frederic.durand@edu-baudimont.com" style="color:var(--color-primary);font-weight:600">Contactez-nous</a>
+</p>
+</div>
+</body>
+</html>

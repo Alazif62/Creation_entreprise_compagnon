@@ -1,0 +1,4 @@
+# V3 — USBT93
+Les six phases de V2 sont conservées. Les champs reprise et équipe s’affichent selon les choix du dossier ; les réponses restent en mémoire lors d’un changement de mode mais les rubriques inactives sont exclues de l’impression. JSON V2 compatible. Le stockage est local, sans synchronisation multi-utilisateur : désigner un responsable du fichier commun, sauvegarder et échanger le JSON, éviter les écrasements simultanés. La grille reconduite pour 2027 (document original 2024) est transcrite dans evaluation.html ; la répartition des 40 minutes est une proposition. Les documents CCI originaux ne sont pas publiés pour des raisons de droits/confidentialité. Déploiement : racine du dépôt main, Netlify publish directory `.`.
+
+Site de production existant : https://entrepreneuriatcompagnons.netlify.app/ ; contenu de référence utilisé : archive fournie, car le site distant n’a pas pu être consulté.

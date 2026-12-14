@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calculateur Seuil de Rentabilité • Portail Entrepreneuriat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root{--c-p:#8B5A3C;--c-bg:#FDFBF7;--c-success:#2C4A3E;--c-warning:#FFC107}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Work Sans',sans-serif;line-height:1.7;color:#2A2520;background:var(--c-bg);padding:2rem}
+        .container{max-width:900px;margin:0 auto}
+        h1{font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:var(--c-p);margin-bottom:1rem}
+        .intro{color:#5A534E;margin-bottom:2rem;font-size:1.1rem}
+        .calculator{background:white;padding:2rem;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.08);margin-bottom:2rem}
+        .section{margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid #E8DFD0}
+        .section:last-child{border:none}
+        .section h3{font-family:'Cormorant Garamond',serif;color:var(--c-p);margin-bottom:1rem;font-size:1.5rem}
+        .input-group{margin-bottom:1rem}
+        .input-group label{display:block;font-weight:600;color:#2A2520;margin-bottom:0.5rem}
+        .input-group input{width:100%;padding:0.75rem;border:2px solid #D4C9B8;border-radius:6px;font-size:1rem;transition:border-color 0.3s}
+        .input-group input:focus{outline:none;border-color:var(--c-p)}
+        .input-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        .btn{display:inline-block;background:var(--c-p);color:white;padding:1rem 2rem;border:none;border-radius:6px;font-weight:600;font-size:1rem;cursor:pointer;transition:all 0.3s;width:100%;margin-top:1rem}
+        .btn:hover{background:#6B4228;transform:translateY(-2px)}
+        .results{background:linear-gradient(135deg,var(--c-success),#4ADE80);color:white;padding:2rem;border-radius:12px;margin-top:2rem;display:none}
+        .results.show{display:block}
+        .result-item{margin-bottom:1.5rem}
+        .result-item:last-child{margin:0}
+        .result-label{font-size:0.9rem;opacity:0.9;margin-bottom:0.25rem}
+        .result-value{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700}
+        .result-secondary{font-size:1.1rem;margin-top:0.5rem}
+        .chart{background:white;padding:1.5rem;border-radius:8px;margin-top:1rem}
+        .chart-bar{height:30px;background:linear-gradient(90deg,#8B5A3C,#C17A3D);border-radius:6px;position:relative;margin:0.5rem 0;display:flex;align-items:center;padding-left:1rem;color:white;font-weight:600}
+        .help-text{font-size:0.875rem;color:#8B837C;margin-top:0.25rem;font-style:italic}
+        .formula{background:#F5F0E8;padding:1rem;border-radius:6px;margin:1rem 0;border-left:4px solid var(--c-p)}
+        .formula strong{color:var(--c-p)}
+        @media(max-width:640px){.input-row{grid-template-columns:1fr}.result-value{font-size:2rem}}
+    </style>
+</head>
+<body>
+<div class="container">
+<h1>💰 Calculateur de Seuil de Rentabilité</h1>
+<p class="intro">
+            Calculez le chiffre d'affaires minimum nécessaire pour couvrir vos charges 
+            et déterminez combien de projets vous devez réaliser pour être rentable.
+        </p>
+<div class="calculator">
+<!-- SECTION 1: CHARGES FIXES -->
+<div class="section">
+<h3>📌 Charges fixes annuelles</h3>
+<p class="help-text">Dépenses qui ne varient pas avec votre activité</p>
+<div class="input-row">
+<div class="input-group">
+<label>Loyer atelier (€/mois)</label>
+<input id="loyer" min="0" step="50" type="number" value="600"/>
+</div>
+<div class="input-group">
+<label>Assurances (€/mois)</label>
+<input id="assurances" min="0" step="10" type="number" value="250"/>
+</div>
+</div>
+<div class="input-row">
+<div class="input-group">
+<label>Téléphone/Internet (€/mois)</label>
+<input id="telecom" min="0" step="5" type="number" value="60"/>
+</div>
+<div class="input-group">
+<label>Comptable (€/mois)</label>
+<input id="comptable" min="0" step="10" type="number" value="120"/>
+</div>
+</div>
+<div class="input-row">
+<div class="input-group">
+<label>Marketing (€/mois)</label>
+<input id="marketing" min="0" step="10" type="number" value="150"/>
+</div>
+<div class="input-group">
+<label>Autres charges fixes (€/mois)</label>
+<input id="autres" min="0" step="10" type="number" value="100"/>
+</div>
+</div>
+</div>
+<!-- SECTION 2: COÛTS VARIABLES -->
+<div class="section">
+<h3>📦 Coûts variables</h3>
+<p class="help-text">Coûts qui dépendent de votre volume d'activité</p>
+<div class="input-group">
+<label>Prix de vente moyen HT par projet (€)</label>
+<input id="prixVente" min="0" step="100" type="number" value="3000"/>
+<p class="help-text">Votre panier moyen ou prix typique d'un projet</p>
+</div>
+<div class="input-group">
+<label>Coût matières/fournitures par projet (€)</label>
+<input id="coutMatieres" min="0" step="50" type="number" value="1200"/>
+<p class="help-text">Bois, quincaillerie, consommables, etc.</p>
+</div>
+<div class="input-group">
+<label>Autres coûts variables par projet (€)</label>
+<input id="autresCoutsVar" min="0" step="10" type="number" value="0"/>
+<p class="help-text">Transport, sous-traitance ponctuelle, etc.</p>
+</div>
+</div>
+<button class="btn" onclick="calculer()">🧮 Calculer mon seuil de rentabilité</button>
+</div>
+<!-- RÉSULTATS -->
+<div class="results" id="resultats">
+<h3 style="margin-bottom:1.5rem;font-size:1.75rem">📊 Résultats</h3>
+<div class="result-item">
+<div class="result-label">Seuil de rentabilité annuel HT</div>
+<div class="result-value" id="seuilCA">0 €</div>
+<div class="result-secondary">Soit <span id="seuilMensuel">0 €</span>/mois</div>
+</div>
+<div class="result-item">
+<div class="result-label">Nombre de projets nécessaires</div>
+<div class="result-value" id="nbProjets">0</div>
+<div class="result-secondary">Soit <span id="nbProjetsPerMois">0</span> projets/mois en moyenne</div>
+</div>
+<div class="chart">
+<h4 style="color:#2A2520;margin-bottom:1rem;font-size:1.1rem">Répartition de vos charges</h4>
+<div>
+<p style="color:#5A534E;font-size:0.9rem;margin-bottom:0.25rem">Charges fixes annuelles</p>
+<div class="chart-bar" id="barChargesFixes">0 €</div>
+</div>
+<div style="margin-top:1rem">
+<p style="color:#5A534E;font-size:0.9rem;margin-bottom:0.25rem">Coûts variables (pour atteindre SR)</p>
+<div class="chart-bar" id="barCoutsVar" style="background:linear-gradient(90deg,#C17A3D,#D9945A)">0 €</div>
+</div>
+</div>
+<div class="formula">
+<strong>💡 Formule utilisée :</strong><br/>
+                Seuil de Rentabilité = Charges Fixes / Taux de Marge sur Coûts Variables<br/>
+                Taux de Marge = (Prix de vente - Coûts variables) / Prix de vente
+            </div>
+<div style="background:rgba(255,255,255,0.2);padding:1rem;border-radius:6px;margin-top:1rem">
+<strong>⚠️ Conseil :</strong> Ajoutez une marge de sécurité de 20% à votre seuil de rentabilité. 
+                Visez donc <strong><span id="seuilSecurite">0</span> projets/an</strong> pour être serein.
+            </div>
+</div>
+<div style="text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid #D4C9B8">
+<a href="parcours.html" style="color:var(--c-p);text-decoration:none;font-weight:600">← Retour au parcours</a> | 
+            <a href="ressources.html" style="color:var(--c-p);text-decoration:none;font-weight:600">Autres outils →</a>
+</div>
+</div>
+<script>
+function calculer() {
+    // Récupération des valeurs
+    const loyer = parseFloat(document.getElementById('loyer').value) || 0;
+    const assurances = parseFloat(document.getElementById('assurances').value) || 0;
+    const telecom = parseFloat(document.getElementById('telecom').value) || 0;
+    const comptable = parseFloat(document.getElementById('comptable').value) || 0;
+    const marketing = parseFloat(document.getElementById('marketing').value) || 0;
+    const autres = parseFloat(document.getElementById('autres').value) || 0;
+    
+    const prixVente = parseFloat(document.getElementById('prixVente').value) || 0;
+    const coutMatieres = parseFloat(document.getElementById('coutMatieres').value) || 0;
+    const autresCoutsVar = parseFloat(document.getElementById('autresCoutsVar').value) || 0;
+    
+    // Calculs
+    const chargesFixesMensuelles = loyer + assurances + telecom + comptable + marketing + autres;
+    const chargesFixesAnnuelles = chargesFixesMensuelles * 12;
+    
+    const coutVariableUnitaire = coutMatieres + autresCoutsVar;
+    const margeSurCoutsVar = prixVente - coutVariableUnitaire;
+    const tauxMarge = margeSurCoutsVar / prixVente;
+    
+    // Validation
+    if (tauxMarge <= 0) {
+        alert('⚠️ Attention : Vos coûts variables sont supérieurs à votre prix de vente ! Vous perdez de l\'argent sur chaque projet.');
+        return;
+    }
+    
+    // Seuil de rentabilité
+    const seuilRentabilite = chargesFixesAnnuelles / tauxMarge;
+    const seuilMensuel = seuilRentabilite / 12;
+    const nbProjetsAn = Math.ceil(seuilRentabilite / prixVente);
+    const nbProjetsParMois = (nbProjetsAn / 12).toFixed(1);
+    const nbProjetsSecurite = Math.ceil(nbProjetsAn * 1.2);
+    
+    const coutsVariablesTotaux = coutVariableUnitaire * nbProjetsAn;
+    
+    // Affichage
+    document.getElementById('seuilCA').textContent = seuilRentabilite.toLocaleString('fr-FR', {maximumFractionDigits: 0}) + ' €';
+    document.getElementById('seuilMensuel').textContent = seuilMensuel.toLocaleString('fr-FR', {maximumFractionDigits: 0}) + ' €';
+    document.getElementById('nbProjets').textContent = nbProjetsAn;
+    document.getElementById('nbProjetsPerMois').textContent = nbProjetsParMois;
+    document.getElementById('seuilSecurite').textContent = nbProjetsSecurite;
+    
+    // Graphiques
+    document.getElementById('barChargesFixes').textContent = chargesFixesAnnuelles.toLocaleString('fr-FR', {maximumFractionDigits: 0}) + ' €';
+    document.getElementById('barCoutsVar').textContent = coutsVariablesTotaux.toLocaleString('fr-FR', {maximumFractionDigits: 0}) + ' €';
+    
+    // Ajuster la largeur des barres proportionnellement
+    const total = chargesFixesAnnuelles + coutsVariablesTotaux;
+    const widthFixes = (chargesFixesAnnuelles / total) * 100;
+    const widthVar = (coutsVariablesTotaux / total) * 100;
+    
+    document.getElementById('barChargesFixes').style.width = widthFixes + '%';
+    document.getElementById('barCoutsVar').style.width = widthVar + '%';
+    
+    // Afficher les résultats
+    document.getElementById('resultats').classList.add('show');
+    
+    // Scroll vers les résultats
+    document.getElementById('resultats').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+// Calcul automatique quand on change une valeur
+const inputs = document.querySelectorAll('input[type="number"]');
+inputs.forEach(input => {
+    input.addEventListener('change', () => {
+        if (document.getElementById('resultats').classList.contains('show')) {
+            calculer();
+        }
+    });
+});
+    </script>
+<p><a href="veille-btp.html">Veille BTP</a> · <a href="evaluation.html">Évaluation USBT93</a></p></body>
+</html>
