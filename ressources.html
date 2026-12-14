@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <title>Ressources • Portail Entrepreneuriat</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="fonts/fonts.css"/>
 <style>
         :root{--c-p:#8B5A3C}*{margin:0;padding:0;box-sizing:border-box}
         body{font-family:'Work Sans',sans-serif;line-height:1.7;color:#2A2520;background:#FDFBF7;padding-top:80px}
@@ -29,7 +29,7 @@
         .res-btn:hover{background:var(--c-p);color:white;transform:translateX(4px)}
         @media(max-width:768px){.nav-menu{display:none}h1{font-size:2.5rem}.res-grid{grid-template-columns:1fr}}
     </style>
-<style>.nav-menu{gap:1.15rem!important;flex-wrap:wrap}@media(max-width:768px){.navbar{position:static!important}.navbar .container{flex-wrap:wrap;gap:8px}.nav-menu{display:flex!important;gap:10px!important;font-size:.85rem}body{padding-top:0!important}}</style></head>
+<style>.nav-menu{gap:1.15rem!important;flex-wrap:wrap}@media(max-width:768px){.navbar{position:static!important}.navbar .container{flex-wrap:wrap;gap:8px}.nav-menu{display:flex!important;gap:10px!important;font-size:.85rem}body{padding-top:0!important}}</style><style id="nav-compacte">@media(min-width:969px){.nav-menu{gap:.7rem!important;flex-wrap:nowrap!important}.nav-menu a{font-size:.86rem!important;white-space:nowrap}}.chatbot-container{bottom:4.5rem!important}</style></head>
 <body>
 <nav class="navbar">
 <div class="container">
@@ -37,13 +37,7 @@
 <div class="logo-mark"></div>
 <span class="brand-title">Entrepreneuriat</span>
 </div>
-<ul class="nav-menu">
-<li><a href="./">Accueil</a></li><li><a href="missions.html">Missions</a></li>
-<li><a href="diagnostic.html">Diagnostic</a></li>
-<li><a href="parcours.html">Parcours</a></li>
-<li><a class="active" href="ressources.html">Ressources</a></li>
-<li><a href="temoignages.html">Récits fictifs</a></li>
-<li><a href="atelier-projet.html">Mon dossier</a></li><li><a href="soutenance.html">Mon oral</a></li><li><a href="veille-btp.html">Veille BTP</a></li><li><a href="evaluation.html">Évaluation</a></li></ul>
+<ul class="nav-menu"><li><a href="index.html">Accueil</a></li><li><a href="projet.html">Espace projet</a></li><li><a href="missions.html">Missions</a></li><li><a href="outils.html">Outils</a></li><li><a href="finances.html">Finances</a></li><li><a href="jeu.html">Serious game</a></li><li><a href="atelier-projet.html">Mon dossier</a></li><li><a href="soutenance.html">Mon oral</a></li><li><a href="evaluation.html">Évaluation</a></li><li><a href="parcours.html">Cours</a></li><li><a href="ressources.html" class="active" aria-current="page">Ressources</a></li></ul>
 </div></nav>
 <div class="container">
 <h1>Ressources Téléchargeables</h1><div style="border:2px solid #8B5A3C;border-radius:12px;padding:1.25rem;margin:1.5rem auto;max-width:900px;background:#F5F0E8;color:#2A2520"><strong>Votre projet, votre dossier, votre soutenance</strong><p>Construisez progressivement les six parties de votre dossier, puis préparez et imprimez le support oral.</p><p style="display:flex;gap:1rem;flex-wrap:wrap"><a href="atelier-projet.html" style="color:#6B4228;font-weight:700">Mon dossier imprimable</a><a href="soutenance.html" style="color:#6B4228;font-weight:700">Mon support oral</a><a href="methode-cci.html" style="color:#6B4228;font-weight:700">Méthode et ressources CCI</a></p></div>
@@ -80,25 +74,32 @@
 <a class="res-btn" download="" href="ressources/GLOSSAIRE_Entrepreneurial.json">Télécharger</a>
 </div>
 <div class="res-card">
-<div style="font-size:3rem">📚</div>
-<h3>Guide d'Installation</h3>
-<p class="res-format">Markdown</p>
-<p>Instructions complètes pour installer et utiliser le portail</p>
-<a class="res-btn" download="" href="GUIDE_INSTALLATION.md">Télécharger</a>
+<div style="font-size:3rem">📊</div>
+<h3>Modèle de prévisionnel (Excel)</h3>
+<p class="res-format">Excel • 3 ans</p>
+<p>À utiliser en complément du laboratoire financier en ligne</p>
+<a class="res-btn" download="" href="Previsionnel_Financier_3ans.xlsx">Télécharger</a>
 </div>
 <div class="res-card">
-<div style="font-size:3rem">📊</div>
-<h3>Inventaire Ressources</h3>
-<p class="res-format">Markdown</p>
-<p>Liste complète de toutes les ressources disponibles</p>
+<div style="font-size:3rem">💬</div>
+<h3>Récits d’entrepreneurs (fictifs)</h3>
+<p class="res-format">Études de parcours</p>
+<p>Trois parcours inventés pour repérer facteurs de réussite et questions à se poser</p>
+<a class="res-btn" href="temoignages.html">Lire les récits</a>
+</div>
+<div class="res-card">
+<div style="font-size:3rem">🧰</div>
+<h3>Ressources CCI et veille BTP</h3>
+<p class="res-format">Méthode • sources datées</p>
+<p>Supports CCI classés par étape, indicateurs FFB, CAPEB, Insee, CERC</p>
 <a class="res-btn" href="methode-cci.html">Voir les ressources CCI</a>
 </div>
 </div>
 <div style="background:linear-gradient(135deg,#8B5A3C,#C17A3D);color:white;padding:3rem;border-radius:12px;margin:4rem 0;text-align:center">
 <h2 style="color:white;font-family:'Cormorant Garamond',serif;font-size:2rem;margin:0 0 1rem">💡 Besoin de plus de ressources ?</h2>
-<p style="font-size:1.1rem;margin-bottom:1.5rem">D'autres templates Excel et PDF seront ajoutés prochainement</p>
+<p style="font-size:1.1rem;margin-bottom:1.5rem">Les outils interactifs (analyses stratégiques, laboratoire financier, serious game) sont dans l’atelier.</p>
 <a href="mailto:frederic.durand@edu-baudimont.com" style="display:inline-block;background:white;color:#8B5A3C;padding:1rem 2rem;border-radius:6px;font-weight:600;text-decoration:none">Nous contacter</a>
 </div>
 </div>
-</body>
+<script src="lab-core.js"></script></body>
 </html>

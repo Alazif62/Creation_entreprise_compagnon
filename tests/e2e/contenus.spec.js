@@ -12,7 +12,7 @@ test('les récits d’entrepreneurs sont explicitement présentés comme fictifs
   await expect(page.locator('text=PROFIL FICTIF')).toHaveCount(3);
 });
 
-for (const f of ['pages/phase4.html', 'phase4.html', 'ressources/GLOSSAIRE_Entrepreneurial.json']) {
+for (const f of ['pages/phase4.html', 'ressources/GLOSSAIRE_Entrepreneurial.json']) {
   test(`${f} : SPI facultatif, RNE, qualification diplôme OU expérience`, () => {
     const s = readFileSync(path.join(ROOT, f), 'utf8');
     expect(s).not.toMatch(/SPI[^<]*obligatoire|Formation CMA obligatoire/);

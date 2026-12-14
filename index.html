@@ -5,9 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Portail Entrepreneuriat • CNAM × Compagnons du Devoir</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="fonts/fonts.css"/>
 <style>
 :root {
     --color-primary: #8B5A3C;
@@ -347,7 +345,7 @@ h1 {
     }
 }
     </style>
-<style>.nav-menu{gap:1.15rem!important;flex-wrap:wrap}@media(max-width:768px){.navbar{position:static!important}.navbar .container{flex-wrap:wrap;gap:8px}.nav-menu{display:flex!important;gap:10px!important;font-size:.85rem}body{padding-top:0!important}}</style></head>
+<style>.nav-menu{gap:1.15rem!important;flex-wrap:wrap}@media(max-width:768px){.navbar{position:static!important}.navbar .container{flex-wrap:wrap;gap:8px}.nav-menu{display:flex!important;gap:10px!important;font-size:.85rem}body{padding-top:0!important}}</style><style id="nav-compacte">@media(min-width:969px){.nav-menu{gap:.7rem!important;flex-wrap:nowrap!important}.nav-menu a{font-size:.86rem!important;white-space:nowrap}}.chatbot-container{bottom:4.5rem!important}</style></head>
 <body>
 <!-- Navigation -->
 <nav class="navbar">
@@ -359,13 +357,7 @@ h1 {
 <span class="brand-subtitle">CNAM × Compagnons</span>
 </div>
 </div>
-<ul class="nav-menu">
-<li><a class="active" href="./">Accueil</a></li><li><a href="missions.html">Missions</a></li>
-<li><a href="diagnostic.html">Diagnostic</a></li>
-<li><a href="parcours.html">Parcours</a></li>
-<li><a href="ressources.html">Ressources</a></li>
-<li><a href="temoignages.html">Récits fictifs</a></li>
-<li><a href="atelier-projet.html">Mon dossier</a></li><li><a href="soutenance.html">Mon oral</a></li><li><a href="veille-btp.html">Veille BTP</a></li><li><a href="evaluation.html">Évaluation</a></li></ul>
+<ul class="nav-menu"><li><a href="index.html" class="active" aria-current="page">Accueil</a></li><li><a href="projet.html">Espace projet</a></li><li><a href="missions.html">Missions</a></li><li><a href="outils.html">Outils</a></li><li><a href="finances.html">Finances</a></li><li><a href="jeu.html">Serious game</a></li><li><a href="atelier-projet.html">Mon dossier</a></li><li><a href="soutenance.html">Mon oral</a></li><li><a href="evaluation.html">Évaluation</a></li><li><a href="parcours.html">Cours</a></li><li><a href="ressources.html">Ressources</a></li></ul>
 <button aria-label="Menu" class="nav-toggle">
 <span></span>
 <span></span>
@@ -383,7 +375,16 @@ h1 {
                     De l'excellence<br/>
                     du geste à<br/>
 <span class="highlight">l'excellence entrepreneuriale</span>
-</h1><div style="border:2px solid #8B5A3C;border-radius:12px;padding:1.25rem;margin:1.5rem auto;max-width:900px;background:#F5F0E8;color:#2A2520"><strong>Atelier entrepreneurial BTP — session 2027</strong><p>Six missions pour enquêter, expérimenter, décider et produire des preuves. Création ou reprise, seul ou en équipe.</p><p><a href="missions.html" class="btn btn-primary" style="background:#6B4228;color:white">Commencer les missions et les simulations</a></p><p style="display:flex;gap:1rem;flex-wrap:wrap"><a href="atelier-projet.html" style="color:#6B4228;font-weight:700">Mon dossier imprimable</a><a href="soutenance.html" style="color:#6B4228;font-weight:700">Mon support oral</a><a href="methode-cci.html" style="color:#6B4228;font-weight:700">Méthode et ressources CCI</a></p></div>
+</h1><div class="lab-entree" style="border:2px solid #8B5A3C;border-radius:12px;padding:1.25rem;margin:1.5rem auto;max-width:900px;background:#F5F0E8;color:#2A2520"><strong>Entrepreneurship Lab BTP — session 2027</strong><p>Apprendre, enquêter, chiffrer, décider, prouver et défendre ses choix devant le jury. Création ou reprise, seul ou en équipe.</p><p><a href="projet.html" class="btn btn-primary" style="background:#6B4228;color:white">Ouvrir mon espace projet</a></p>
+<ul style="list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.4rem 1.2rem;margin:.5rem 0 0">
+<li><a href="missions.html" style="color:#6B4228;font-weight:700">1. Les six missions</a></li>
+<li><a href="outils.html" style="color:#6B4228;font-weight:700">2. Outils d’analyse</a> <small>PESTEL, SWOT, Porter, BMC…</small></li>
+<li><a href="finances.html" style="color:#6B4228;font-weight:700">3. Laboratoire financier</a> <small>prévisionnel 3 ans</small></li>
+<li><a href="jeu.html" style="color:#6B4228;font-weight:700">4. Serious game</a> <small>aléas de la 1re année</small></li>
+<li><a href="atelier-projet.html" style="color:#6B4228;font-weight:700">5. Mon dossier imprimable</a></li>
+<li><a href="soutenance.html" style="color:#6B4228;font-weight:700">6. Mon oral</a> <small>PDF, PowerPoint, chronomètre</small></li>
+<li><a href="evaluation.html" style="color:#6B4228;font-weight:700">Grille USBT93 et questions du jury</a></li>
+<li><a href="methode-cci.html" style="color:#6B4228;font-weight:700">Ressources CCI</a> · <a href="veille-btp.html" style="color:#6B4228;font-weight:700">Veille BTP</a></li></ul></div>
 <p class="hero-description">
                     Un parcours complet pour transformer votre savoir-faire de Compagnon en entreprise pérenne. 
                     De l'idéation au lancement, nous vous accompagnons avec rigueur et pragmatisme.
@@ -397,15 +398,15 @@ h1 {
 <div class="hero-stats">
 <div class="stat">
 <span class="stat-number">6</span>
-<span class="stat-label">Phases structurées</span>
+<span class="stat-label">Missions professionnelles</span>
 </div>
 <div class="stat">
 <span class="stat-number">2</span>
 <span class="stat-label">Cas fil rouge : création et reprise</span>
 </div>
 <div class="stat">
-<span class="stat-number">100%</span>
-<span class="stat-label">Adapté aux métiers manuels</span>
+<span class="stat-number">9</span>
+<span class="stat-label">Outils d’analyse et de décision</span>
 </div>
 </div>
 </div>
@@ -413,7 +414,7 @@ h1 {
 </section>
 <!-- Chatbot -->
 <div class="chatbot-container">
-<button class="chatbot-toggle" onclick="window.location.href='mailto:frederic.durand@edu-baudimont.com'">
+<button class="chatbot-toggle" onclick="window.location.href='mailto:frederic.durand@edu-baudimont.com'" aria-label="Contacter l’enseignant par courriel" title="Contacter l’enseignant">
             💬
         </button>
 </div>
@@ -443,5 +444,5 @@ document.querySelectorAll('.nav-menu a').forEach(link => {
     }
 });
     </script>
-<section style="max-width:1100px;margin:20px auto;padding:20px;background:#f4eee4;border:1px solid #d4c9b8;border-radius:10px"><h2>USBT93 — Créer ou reprendre, seul ou en équipe</h2><p><a href="atelier-projet.html">Construire le dossier imprimable</a> · <a href="soutenance.html">Préparer la présentation</a> · <a href="veille-btp.html">Veille économique BTP</a> · <a href="evaluation.html">Grille et questions du jury</a></p></section></body>
+<script src="lab-core.js"></script></body>
 </html>

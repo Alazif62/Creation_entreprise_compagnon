@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <title>Parcours • Portail Entrepreneuriat</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="fonts/fonts.css"/>
 <style>
         :root{--c-primary:#8B5A3C;--c-bg:#FDFBF7}
         *{margin:0;padding:0;box-sizing:border-box}
@@ -33,7 +33,7 @@
         .timeline-item a:hover{text-decoration:underline}
         @media(max-width:768px){.nav-menu{display:none}h1{font-size:2.5rem}.timeline{padding-left:0}.timeline::before{display:none}.timeline-marker{position:relative;left:0;margin-bottom:1rem}}
     </style>
-<style>.nav-menu{gap:1.15rem!important;flex-wrap:wrap}@media(max-width:768px){.navbar{position:static!important}.navbar .container{flex-wrap:wrap;gap:8px}.nav-menu{display:flex!important;gap:10px!important;font-size:.85rem}body{padding-top:0!important}}</style></head>
+<style>.nav-menu{gap:1.15rem!important;flex-wrap:wrap}@media(max-width:768px){.navbar{position:static!important}.navbar .container{flex-wrap:wrap;gap:8px}.nav-menu{display:flex!important;gap:10px!important;font-size:.85rem}body{padding-top:0!important}}</style><style id="nav-compacte">@media(min-width:969px){.nav-menu{gap:.7rem!important;flex-wrap:nowrap!important}.nav-menu a{font-size:.86rem!important;white-space:nowrap}}.chatbot-container{bottom:4.5rem!important}</style></head>
 <body>
 <nav class="navbar">
 <div class="container">
@@ -41,13 +41,7 @@
 <div class="logo-mark"></div>
 <span class="brand-title">Entrepreneuriat</span>
 </div>
-<ul class="nav-menu">
-<li><a href="./">Accueil</a></li><li><a href="missions.html">Missions</a></li>
-<li><a href="diagnostic.html">Diagnostic</a></li>
-<li><a class="active" href="parcours.html">Parcours</a></li>
-<li><a href="ressources.html">Ressources</a></li>
-<li><a href="temoignages.html">Récits fictifs</a></li>
-<li><a href="atelier-projet.html">Mon dossier</a></li><li><a href="soutenance.html">Mon oral</a></li><li><a href="veille-btp.html">Veille BTP</a></li><li><a href="evaluation.html">Évaluation</a></li></ul>
+<ul class="nav-menu"><li><a href="index.html">Accueil</a></li><li><a href="projet.html">Espace projet</a></li><li><a href="missions.html">Missions</a></li><li><a href="outils.html">Outils</a></li><li><a href="finances.html">Finances</a></li><li><a href="jeu.html">Serious game</a></li><li><a href="atelier-projet.html">Mon dossier</a></li><li><a href="soutenance.html">Mon oral</a></li><li><a href="evaluation.html">Évaluation</a></li><li><a href="parcours.html" class="active" aria-current="page">Cours</a></li><li><a href="ressources.html">Ressources</a></li></ul>
 </div></nav>
 <div class="container">
 <h1>Le Parcours en 6 Phases</h1><div style="border:2px solid #8B5A3C;border-radius:12px;padding:1.25rem;margin:1.5rem auto;max-width:900px;background:#F5F0E8;color:#2A2520"><strong>Votre projet, votre dossier, votre soutenance</strong><p>Construisez progressivement les six parties de votre dossier, puis préparez et imprimez le support oral.</p><p style="display:flex;gap:1rem;flex-wrap:wrap"><a href="atelier-projet.html" style="color:#6B4228;font-weight:700">Mon dossier imprimable</a><a href="soutenance.html" style="color:#6B4228;font-weight:700">Mon support oral</a><a href="methode-cci.html" style="color:#6B4228;font-weight:700">Méthode et ressources CCI</a></p></div>
@@ -103,5 +97,5 @@
             Besoin d'aide ? <a href="mailto:frederic.durand@edu-baudimont.com" style="color:var(--c-primary);font-weight:600">Contactez-nous</a>
 </p>
 </div>
-</body>
+<script src="lab-core.js"></script></body>
 </html>

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { prepare } from './helpers.js';
 
 // Projet « smartphone » uniquement : aucune page ne doit déborder horizontalement.
-const pages = ['index.html', 'missions.html', 'atelier-projet.html', 'soutenance.html', 'evaluation.html', 'methode-cci.html',
+const pages = ['projet.html', 'outils.html', 'finances.html', 'jeu.html', 'index.html', 'missions.html', 'atelier-projet.html', 'soutenance.html', 'evaluation.html', 'methode-cci.html',
   'veille-btp.html', 'parcours.html', 'diagnostic.html', 'ressources.html', 'pages/phase1.html', 'pages/phase2.html',
   'pages/phase3.html', 'pages/phase4.html', 'pages/phase5.html', 'pages/phase6.html'];
 // Défauts constatés lors de l'audit du lot 0 (tableaux trop larges) : test.fail les documente
