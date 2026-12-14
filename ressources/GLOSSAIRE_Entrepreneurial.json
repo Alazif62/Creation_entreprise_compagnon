@@ -92,7 +92,7 @@
     },
     {
       "terme": "RM",
-      "definition": "Répertoire des Métiers. Inscription obligatoire pour les artisans.",
+      "definition": "Répertoire des Métiers. Ancien registre des artisans, remplacé au 1er janvier 2023 par le Registre national des entreprises (RNE) tenu par l'INPI.",
       "categorie": "Juridique"
     },
     {
@@ -127,7 +127,7 @@
     },
     {
       "terme": "SPI",
-      "definition": "Stage de Préparation à l'Installation. Formation CMA obligatoire (4-5 jours) pour certains métiers.",
+      "definition": "Stage de Préparation à l'Installation. Formation proposée par les CMA aux futurs artisans, facultative depuis la loi PACTE de 2019.",
       "categorie": "Formation"
     },
     {

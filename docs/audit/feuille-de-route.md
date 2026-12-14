@@ -59,3 +59,10 @@ Aucune refonte n'est engagée avant validation de cette feuille de route et des 
 | Complexité du moteur financier | Fonctions pures, tests de cohérence comptable, cas de référence chiffrés à la main |
 | Données réglementaires périmées | Chaque donnée chiffrée porte sa source et sa date ; contrôle annuel avant la rentrée |
 | Ordinateurs partagés | Bouton d'effacement, rappel d'export, aucune donnée hors du navigateur |
+
+## Avancement
+
+| Date | Lot | Contenu |
+|---|---|---|
+| 14/12/2026 | 0 | Audit, 72 tests, intégration continue, AGENTS.md (PR #1) |
+| 14/12/2026 | 0 bis (partiel) | Contenus C1 à C4 corrigés (récits fictifs étiquetés, SPI, RNE, qualification), statistique « 30+ ressources » retirée, débordements mobiles corrigés, menus V1 unifiés avec lien « Missions », téléchargement automatique du travail en cours avant un import (S1), conservation d'une sauvegarde illisible (S3), noms de fichiers d'export datés (S7) ; 78 tests |

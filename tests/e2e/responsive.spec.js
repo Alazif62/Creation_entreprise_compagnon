@@ -7,7 +7,7 @@ const pages = ['index.html', 'missions.html', 'atelier-projet.html', 'soutenance
   'pages/phase3.html', 'pages/phase4.html', 'pages/phase5.html', 'pages/phase6.html'];
 // Défauts constatés lors de l'audit du lot 0 (tableaux trop larges) : test.fail les documente
 // et signalera automatiquement leur correction.
-const KNOWN = new Set(['pages/phase3.html', 'pages/phase4.html', 'pages/phase5.html', 'evaluation.html']);
+const KNOWN = new Set(); // défauts du lot 0 corrigés au lot 0 bis
 
 for (const p of pages) {
   test(`${p} : pas de débordement horizontal sur smartphone`, async ({ page }) => {

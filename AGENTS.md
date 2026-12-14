@@ -35,7 +35,7 @@ Guide destiné aux développeurs et aux agents de code qui interviennent sur ce 
 | `projet.css` | Styles V3/V4, y compris les règles d'impression | Actif |
 | `pages/phase1.html` … `phase6.html` | Cours des six phases (V1) | Actif, liés depuis les missions |
 | `phase1.html` … `phase6.html` (racine) | **Doublons** de `pages/` | Orphelins — à supprimer (lot 1) |
-| `diagnostic.html`, `parcours.html`, `ressources.html`, `temoignages.html` | Pages V1 | À revoir (voir rapport d'audit) |
+| `diagnostic.html`, `parcours.html`, `ressources.html`, `temoignages.html` | Pages V1 (menu unifié au lot 0 bis ; `temoignages.html` = récits explicitement fictifs) | À revoir au lot 1 |
 | `progression.html`, `progression-widget.js`, `quiz-phase1.html`, `calculateur-seuil-rentabilite.html` | Pages V1 | Orphelines (aucun lien entrant) |
 | `ressources/` | Fiches téléchargeables (docx, csv, json) | Actif |
 | `Previsionnel_Financier_3ans.xlsx` | Modèle Excel lié depuis la mission 5 | Actif |
@@ -74,7 +74,9 @@ Conventions d'identifiants dans `fields` :
 
 Autres clés rencontrées : `portail_progression` (V1, `progression.html`). Le format des versions **V2.17** publiées sur Netlify jusqu'ici n'a pas encore été audité (sources non disponibles dans le dépôt) : à vérifier avant toute bascule de production.
 
-Import JSON (`projet-app.js`) : refuse tout fichier dont `version !== 2`, filtre les valeurs non textuelles, demande confirmation, puis **remplace** toutes les saisies du navigateur.
+Import JSON (`projet-app.js`) : refuse tout fichier dont `version !== 2`, filtre les valeurs non textuelles, demande confirmation, télécharge d'abord le travail en cours (`avant-import-<projet>-<date>.json`) et le garde sous `compagnons.projet.v2.avant-import`, puis **remplace** les saisies du navigateur.
+
+Sauvegarde illisible au chargement : elle est copiée sous `compagnons.projet.v2.illisible-<horodatage>` avant d'être remplacée (lot 0 bis). Export : `projet-compagnons-<projet>-<date>.json`.
 
 ## 5. Faire évoluer le format de données
 

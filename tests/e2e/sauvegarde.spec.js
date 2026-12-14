@@ -44,7 +44,7 @@ test('export JSON : format version 2 avec fields et slides', async ({ page }) =>
   await page.goto('atelier-projet.html');
   await page.fill('#titre', 'Projet exporté');
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#export')]);
-  expect(dl.suggestedFilename()).toBe('projet-compagnons.json');
+  expect(dl.suggestedFilename()).toMatch(/^projet-compagnons-Projet-exporte-\d{4}-\d{2}-\d{2}\.json$/);
   const data = JSON.parse(readFileSync(await dl.path(), 'utf8'));
   expect(Object.keys(data).sort()).toEqual(['fields', 'slides', 'version']);
   expect(data.version).toBe(2);
@@ -101,4 +101,31 @@ test('anciennes clés de stockage connues (portail_progression) non écrasées',
   await page.fill('#titre', 'x');
   expect(await page.evaluate(() => localStorage.getItem('portail_progression'))).toBe('{"temoin":true}');
   expect(await page.evaluate(k => Object.keys(localStorage).includes(k), STORAGE_KEY)).toBe(true);
+});
+
+test('lot 0 bis : une sauvegarde illisible est conservée sous une autre clé avant toute nouvelle saisie', async ({ page }) => {
+  await prepare(page);
+  await page.goto('index.html');
+  await writeStore(page, '{corrompu');
+  await page.goto('atelier-projet.html');
+  await page.fill('#titre', 'Nouveau départ');
+  const kept = await page.evaluate(k => Object.keys(localStorage).filter(x => x.startsWith(k + '.illisible-')).map(x => localStorage.getItem(x)), STORAGE_KEY);
+  expect(kept).toEqual(['{corrompu']);
+  await page.goto('missions.html');   // pas de doublon si une autre page relit la même valeur
+  expect(await page.evaluate(k => Object.keys(localStorage).filter(x => x.startsWith(k + '.illisible-')).length, STORAGE_KEY)).toBe(1);
+});
+
+test('lot 0 bis : le travail en cours est téléchargé et conservé avant un import', async ({ page }) => {
+  const { dialogs } = await prepare(page);
+  await page.goto('atelier-projet.html');
+  await page.fill('#titre', 'Travail en cours');
+  const [dl] = await Promise.all([
+    page.waitForEvent('download'),
+    page.setInputFiles('#import', jsonFile('remplacement.json', JSON.stringify({ version: 2, fields: { titre: 'Autre projet' }, slides: {} }))),
+  ]);
+  expect(dialogs.at(-1)).toContain('avant-import');
+  expect(dl.suggestedFilename()).toMatch(/^avant-import-Travail-en-cours-/);
+  expect(JSON.parse(readFileSync(await dl.path(), 'utf8')).fields.titre).toBe('Travail en cours');
+  await expect(page.locator('#titre')).toHaveValue('Autre projet');
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k + '.avant-import')).fields.titre, STORAGE_KEY)).toBe('Travail en cours');
 });
