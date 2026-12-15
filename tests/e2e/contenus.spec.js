@@ -21,3 +21,14 @@ for (const f of ['pages/phase4.html', 'ressources/GLOSSAIRE_Entrepreneurial.json
     expect(s).toMatch(/facultati/);
   });
 }
+
+test('partenaire compagnonnique : Compagnons du Tour de France sur toutes les pages', async ({ page }) => {
+  const { allPages } = await import('./helpers.js');
+  for (const p of allPages()) {
+    const s = readFileSync(path.join(ROOT, p), 'utf8');
+    expect(s, p).not.toContain('Compagnons du Devoir');
+  }
+  await prepare(page);
+  await page.goto('evaluation.html');
+  await expect(page.locator('header')).toContainText('CNAM × Compagnons du Tour de France');
+});

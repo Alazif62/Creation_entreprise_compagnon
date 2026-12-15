@@ -20,3 +20,6 @@ select{width:100%;font:inherit;padding:12px;border:1px solid #b6a99b;border-radi
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media print{#printed tr{break-inside:avoid}#printed table{break-inside:auto}}
+
+.cover-logos{display:flex;gap:18px;align-items:center;margin-bottom:24px}.cover-logos img{height:18mm;width:auto}
+.online-list{padding-left:1.1rem}.online-list li{margin:.45rem 0}.online-list small{display:block;color:#5a534e}.cci-local{margin-top:10px}.cci-local summary{cursor:pointer;color:#754729;font-weight:600}
