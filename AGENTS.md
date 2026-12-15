@@ -5,7 +5,7 @@ Guide destiné aux développeurs et aux agents de code qui interviennent sur ce 
 
 ## 1. Le projet en bref
 
-- Site pédagogique de l'UE **USBT93 – Entrepreneuriat**, Licence Bâtiment et Construction, CNAM × Compagnons du Devoir, session 2027.
+- Site pédagogique de l'UE **USBT93 – Entrepreneuriat**, Licence Bâtiment et Construction, CNAM × Compagnons du Tour de France, session 2027.
 - Site **100 % statique** (HTML, CSS, JavaScript sans framework ni build), hébergé sur Netlify à l'adresse `https://entrepreneuriatcompagnons.netlify.app/`.
 - Aucune base de données, aucun compte, aucun serveur : les travaux des étudiants sont enregistrés **dans leur navigateur** (`localStorage`) et sauvegardés par **export/import JSON**.
 - Cahier des charges : six missions, création ou reprise, individuel ou collectif, laboratoire financier, serious game, études de cas, productions finales, évaluation USBT93 (voir `docs/audit/feuille-de-route.md`).

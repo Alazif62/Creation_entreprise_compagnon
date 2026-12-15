@@ -16,7 +16,7 @@
     const d = LAB.read(), f = d.fields, slides = d.slides || {};
     const pptx = new window.PptxGenJS();
     pptx.layout = 'LAYOUT_WIDE';
-    pptx.author = f.nom || 'Étudiant'; pptx.title = f.titre || 'Projet de création ou de reprise'; pptx.company = 'CNAM × Compagnons du Devoir';
+    pptx.author = f.nom || 'Étudiant'; pptx.title = f.titre || 'Projet de création ou de reprise'; pptx.company = 'CNAM × Compagnons du Tour de France';
     pptx.defineSlideMaster({ title: 'LAB', background: { color: 'FFFFFF' },
       objects: [{ rect: { x: 0, y: 0, w: '100%', h: 0.12, fill: { color: BRUN } } }, { text: { text: 'CNAM × COMPAGNONS DU DEVOIR · USBT93', options: { x: 0.5, y: 7.0, w: 8, h: 0.3, fontSize: 9, color: '8A7F75', fontFace: 'Arial' } } }],
       slideNumber: { x: 12.4, y: 7.0, fontSize: 9, color: '8A7F75' } });

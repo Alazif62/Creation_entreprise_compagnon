@@ -1,6 +1,6 @@
 # Rapport d'audit — Lot 0
 
-**Projet** : Entrepreneurship Lab BTP — UE USBT93, CNAM × Compagnons du Devoir, session 2027
+**Projet** : Entrepreneurship Lab BTP — UE USBT93, CNAM × Compagnons du Tour de France, session 2027
 **Base auditée** : archive `Creation_entreprise_compagnon_V4_2027.zip` (49 fichiers, 492 Ko), importée telle quelle dans le commit « Import de la V4 telle que fournie »
 **Production comparée** : `https://entrepreneuriatcompagnons.netlify.app/` (déploiement manuel du 15/10/2026)
 **Date** : 14 décembre 2026

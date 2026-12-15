@@ -1,8 +1,8 @@
-# 🔨 Portail Entrepreneuriat CNAM × Compagnons du Devoir
+# 🔨 Portail Entrepreneuriat CNAM × Compagnons du Tour de France
 
 ## 📋 Description
 
-Portail complet d'accompagnement à la création d'entreprise pour les étudiants en Licence CNAM et les Compagnons du Devoir. Ce projet combine rigueur académique et excellence artisanale pour transformer votre savoir-faire en entreprise pérenne.
+Portail complet d'accompagnement à la création d'entreprise pour les étudiants en Licence CNAM et les Compagnons du Tour de France. Ce projet combine rigueur académique et excellence artisanale pour transformer votre savoir-faire en entreprise pérenne.
 
 ## 🎯 Contenu du Portail
 
@@ -140,7 +140,7 @@ npx serve
 ## 🎓 Public Cible
 
 - Étudiants en Licence CNAM
-- Compagnons du Devoir en reconversion
+- Compagnons du Tour de France en reconversion
 - Artisans souhaitant créer leur entreprise
 - Porteurs de projet dans les métiers manuels
 
@@ -155,7 +155,7 @@ npx serve
 
 ## 📝 Licence
 
-© 2026 Portail Entrepreneuriat CNAM × Compagnons du Devoir  
+© 2026 Portail Entrepreneuriat CNAM × Compagnons du Tour de France  
 Tous droits réservés
 
 ## 👥 Contact & Support
