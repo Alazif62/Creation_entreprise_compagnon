@@ -14,7 +14,7 @@ Guide destiné aux développeurs et aux agents de code qui interviennent sur ce 
 
 1. **Ne jamais casser une sauvegarde existante.** Toute évolution du format de données passe par une migration testée (voir § 5). Les fichiers JSON des promotions précédentes doivent rester importables.
 2. **Rien de non testé sur `main`.** `main` = production. On travaille sur une branche, on ouvre une pull request, les tests GitHub Actions doivent être verts, puis validation humaine.
-3. **Aucun secret, aucune donnée d'étudiant, aucun document protégé dans le dépôt.** Les ressources CCI originales ne sont pas publiées : la page `methode-cci.html` les ouvre depuis le disque de l'étudiant, sans transfert.
+3. **Aucun secret, aucune donnée d'étudiant, aucun document protégé dans le dépôt.** Les supports CCI originaux ne sont pas publiés sans autorisation : `methode-cci.html` propose d'abord des ressources officielles en accès libre (`ressources-en-ligne.js`), et ouvre en option l'archive CCI depuis le disque de l'étudiant, sans transfert.
 4. **Pas de service payant ni d'abonnement obligatoire.** Pas de dépendance d'exécution côté site ; les outils (Playwright) restent dans `tests/`.
 5. **Ne jamais présenter une simulation comme une donnée réelle** : les cas sont fictifs, les valorisations sont des fourchettes indicatives, l'autoévaluation n'est pas une note officielle.
 6. Langue de l'interface, des commentaires et de la documentation : **français**.
@@ -33,7 +33,8 @@ Guide destiné aux développeurs et aux agents de code qui interviennent sur ce 
 | `atelier-projet.html` + `projet-app.js` + `projet-data.js` + `dossier-extras.js` | Dossier écrit imprimable ; `dossier-extras.js` insère BMC, graphiques et tableaux financiers |
 | `soutenance.html` + `pptx-export.js` + `oral-tools.js` | Support oral, mode présentation, PDF, **export PowerPoint modifiable**, chronomètre, tirage de questions |
 | `evaluation.html` | Grille USBT93 2027, questions d'entraînement, chronomètre et tirage |
-| `methode-cci.html`, `veille-btp.html` | Ressources CCI (ouverture locale) et veille BTP |
+| `methode-cci.html` + `ressources-en-ligne.js`, `veille-btp.html` | Ressources classées par étape CCI (liens officiels en accès libre, archive CCI locale facultative) et veille BTP |
+| `assets/logos/`, `favicon.ico` | Logos Cnam et Compagnons du Tour de France (fournis par l'enseignant), favicon et icône Apple dérivés de l'emblème |
 | `lab-core.js` | Socle commun : lecture/écriture de la sauvegarde, bandeau d'export/effacement, gestion multi-projets |
 | `charts.js` | Graphiques SVG sans bibliothèque (barres, courbe, nuage, radar, matrice des risques) |
 | `lab.css`, `projet.css`, `missions.css` | Styles des pages V3/V4 et des modules |
@@ -103,11 +104,11 @@ Sauvegarde illisible au chargement : elle est copiée sous `compagnons.projet.v2
 | Environnement | Où | Comment |
 |---|---|---|
 | Local | `http://localhost:4173/` | `cd tests && npm install && npm run serve` |
-| Développement | Branche `develop` → déploiement de branche Netlify | Une fois le dépôt relié à Netlify (voir rapport d'audit) |
-| Revue | Chaque pull request → aperçu de déploiement Netlify | Idem |
+| Développement | Branche `develop` → déploiement de branche Netlify | À activer dans Netlify (Branches and deploy contexts) |
+| Revue | Chaque pull request → aperçu de déploiement Netlify | Actif |
 | Production | Branche `main` → `entrepreneuriatcompagnons.netlify.app` | Fusion après validation |
 
-Tant que Netlify n'est pas relié au dépôt, la production reste le déploiement manuel (glisser-déposer) du 15 octobre 2026 : **ne pas le remplacer avant d'avoir comparé les fonctionnalités V2.17 et V4**.
+Netlify est relié au dépôt depuis le 15/12/2026 : **toute fusion sur `main` est publiée automatiquement**. Le dernier déploiement V2.17 (glisser-déposer du 15/10/2026) reste republiable depuis l'onglet Deploys.
 
 ## 7. Tests
 
@@ -133,6 +134,7 @@ CHROME_PATH=/usr/bin/google-chrome npm test
 | `e2e/evaluation.spec.js` | Grille 20/20/20, réactivité 8/20, moyenne des trois notes, caractère indicatif |
 | `e2e/contenus.spec.js` | Corrections réglementaires et récits fictifs (non-régression) |
 | `e2e/modules.spec.js` | Bandeau de sauvegarde, effacement, absence de requêtes tierces, multi-projets, journal, preuves, outils, laboratoire financier, serious game, chronomètre, tirage, export PowerPoint |
+| `e2e/identite.spec.js` | Logos et favicon sur toutes les pages, couverture du dossier, ressources en ligne par étape |
 | `e2e/responsive.spec.js` | Absence de débordement horizontal à 360 px |
 
 Règles : tout correctif ou toute fonctionnalité arrive avec son test ; un défaut connu non corrigé est documenté par `test.fail` avec la raison ; les tests n'appellent jamais Internet (requêtes externes bloquées).

@@ -23,6 +23,9 @@
 
     const cover = pptx.addSlide();
     cover.background = { color: VERT };
+    cover.addShape(pptx.ShapeType.roundRect, { x: 0.7, y: 0.6, w: 3.35, h: 0.84, fill: { color: 'FFFFFF' }, line: { color: 'FFFFFF' }, rectRadius: 0.08 });
+    cover.addImage({ path: 'assets/logos/logo-cnam.png', x: 0.8, y: 0.7, w: 0.64, h: 0.64, altText: 'Le Cnam' });
+    cover.addImage({ path: 'assets/logos/logo-compagnons-tour-de-france.png', x: 1.6, y: 0.7, w: 2.27, h: 0.64, altText: 'Compagnons du Tour de France' });
     cover.addText(f.titre || 'Mon projet', { x: 0.7, y: 2.2, w: 12, h: 1.3, fontSize: 40, bold: true, color: 'FFFFFF', fontFace: 'Georgia' });
     cover.addText(`${f.nature === 'reprise' ? 'Reprise' : 'Création'} d’entreprise — ${f.organisation === 'groupe' ? 'projet en équipe' : 'projet individuel'}`, { x: 0.7, y: 3.5, w: 12, h: 0.5, fontSize: 20, color: 'F6C48F', fontFace: 'Arial' });
     cover.addText([f.nom, f.formation, f.date ? 'Soutenance du ' + new Date(f.date).toLocaleDateString('fr-FR') : ''].filter(Boolean).join('\n'), { x: 0.7, y: 4.4, w: 12, h: 1.2, fontSize: 16, color: 'FFFFFF', fontFace: 'Arial' });
