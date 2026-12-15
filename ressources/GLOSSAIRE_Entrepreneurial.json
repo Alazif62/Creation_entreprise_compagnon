@@ -1,0 +1,149 @@
+{
+  "glossaire": [
+    {
+      "terme": "ACRE",
+      "definition": "Aide à la Création ou à la Reprise d'une Entreprise. Exonération partielle de charges sociales la première année.",
+      "categorie": "Aides"
+    },
+    {
+      "terme": "ARE",
+      "definition": "Aide au Retour à l'Emploi. Les demandeurs d'emploi peuvent continuer à percevoir leurs allocations en créant leur entreprise.",
+      "categorie": "Aides"
+    },
+    {
+      "terme": "BFR",
+      "definition": "Besoin en Fonds de Roulement. Somme nécessaire pour financer le décalage entre encaissements et décaissements.",
+      "categorie": "Finance"
+    },
+    {
+      "terme": "BMC",
+      "definition": "Business Model Canvas. Outil visuel pour décrire, concevoir et challenger un modèle économique.",
+      "categorie": "Stratégie"
+    },
+    {
+      "terme": "CA",
+      "definition": "Chiffre d'Affaires. Total des ventes de biens ou services sur une période donnée (HT).",
+      "categorie": "Finance"
+    },
+    {
+      "terme": "CAF",
+      "definition": "Capacité d'Autofinancement. Ressources financières générées par l'activité de l'entreprise.",
+      "categorie": "Finance"
+    },
+    {
+      "terme": "CFE",
+      "definition": "Cotisation Foncière des Entreprises. Impôt local basé sur les biens immobiliers utilisés.",
+      "categorie": "Fiscal"
+    },
+    {
+      "terme": "CGA",
+      "definition": "Centre de Gestion Agréé. Organisme qui assiste les TPE/PME en comptabilité et gestion.",
+      "categorie": "Accompagnement"
+    },
+    {
+      "terme": "CMA",
+      "definition": "Chambre de Métiers et de l'Artisanat. Organisme consulaire représentant les artisans.",
+      "categorie": "Accompagnement"
+    },
+    {
+      "terme": "EI",
+      "definition": "Entreprise Individuelle. Statut juridique simple où patrimoine personnel et professionnel sont désormais séparés.",
+      "categorie": "Juridique"
+    },
+    {
+      "terme": "EURL",
+      "definition": "Entreprise Unipersonnelle à Responsabilité Limitée. SARL à associé unique.",
+      "categorie": "Juridique"
+    },
+    {
+      "terme": "IR",
+      "definition": "Impôt sur le Revenu. Régime fiscal où les bénéfices sont imposés au niveau personnel.",
+      "categorie": "Fiscal"
+    },
+    {
+      "terme": "IS",
+      "definition": "Impôt sur les Sociétés. Régime fiscal où l'entreprise est imposée directement sur ses bénéfices.",
+      "categorie": "Fiscal"
+    },
+    {
+      "terme": "KBIS",
+      "definition": "Extrait K-bis. Carte d'identité officielle de l'entreprise délivrée par le greffe.",
+      "categorie": "Juridique"
+    },
+    {
+      "terme": "Marge brute",
+      "definition": "Différence entre le prix de vente HT et le coût d'achat HT des marchandises vendues.",
+      "categorie": "Finance"
+    },
+    {
+      "terme": "Persona",
+      "definition": "Portrait-robot détaillé d'un client type, incluant ses motivations, freins et comportements.",
+      "categorie": "Marketing"
+    },
+    {
+      "terme": "Pivot",
+      "definition": "Changement stratégique de direction du projet suite aux retours du marché.",
+      "categorie": "Stratégie"
+    },
+    {
+      "terme": "RC Pro",
+      "definition": "Responsabilité Civile Professionnelle. Assurance couvrant les dommages causés à des tiers.",
+      "categorie": "Assurance"
+    },
+    {
+      "terme": "RM",
+      "definition": "Répertoire des Métiers. Inscription obligatoire pour les artisans.",
+      "categorie": "Juridique"
+    },
+    {
+      "terme": "RSI",
+      "definition": "Régime Social des Indépendants (devenu SSI - Sécurité Sociale des Indépendants).",
+      "categorie": "Social"
+    },
+    {
+      "terme": "SARL",
+      "definition": "Société à Responsabilité Limitée. Forme juridique avec capital social et responsabilité limitée.",
+      "categorie": "Juridique"
+    },
+    {
+      "terme": "SASU",
+      "definition": "Société par Actions Simplifiée Unipersonnelle. SAS à associé unique.",
+      "categorie": "Juridique"
+    },
+    {
+      "terme": "SCOP",
+      "definition": "Société Coopérative et Participative. Entreprise détenue majoritairement par ses salariés.",
+      "categorie": "Juridique"
+    },
+    {
+      "terme": "Seuil de rentabilité",
+      "definition": "Niveau de chiffre d'affaires à partir duquel l'entreprise devient rentable (coûts = revenus).",
+      "categorie": "Finance"
+    },
+    {
+      "terme": "SIRET",
+      "definition": "Système d'Identification du Répertoire des Établissements. Numéro unique à 14 chiffres.",
+      "categorie": "Juridique"
+    },
+    {
+      "terme": "SPI",
+      "definition": "Stage de Préparation à l'Installation. Formation CMA obligatoire (4-5 jours) pour certains métiers.",
+      "categorie": "Formation"
+    },
+    {
+      "terme": "TNS",
+      "definition": "Travailleur Non Salarié. Statut social du dirigeant (artisan, commerçant, profession libérale).",
+      "categorie": "Social"
+    },
+    {
+      "terme": "TVA",
+      "definition": "Taxe sur la Valeur Ajoutée. Impôt indirect sur la consommation (20%, 10%, 5,5% ou 2,1%).",
+      "categorie": "Fiscal"
+    },
+    {
+      "terme": "Valeur ajoutée",
+      "definition": "Richesse créée par l'entreprise = CA - Consommations externes.",
+      "categorie": "Finance"
+    }
+  ]
+}

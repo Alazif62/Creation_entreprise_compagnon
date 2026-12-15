@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Barre de Progression • Portail Entrepreneuriat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root{--c-p:#8B5A3C;--c-bg:#FDFBF7}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Work Sans',sans-serif;background:var(--c-bg);padding:2rem}
+        .container{max-width:900px;margin:0 auto}
+        
+        /* BARRE DE PROGRESSION PRINCIPALE */
+        .progress-container{background:white;padding:2rem;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.08);margin-bottom:2rem}
+        .progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+        .progress-header h2{font-family:'Cormorant Garamond',serif;color:var(--c-p);font-size:1.75rem}
+        .progress-percentage{font-size:2rem;font-weight:700;color:var(--c-p);font-family:'Cormorant Garamond',serif}
+        
+        .progress-bar-wrapper{position:relative;background:#E8DFD0;height:32px;border-radius:20px;overflow:hidden;margin-bottom:2rem}
+        .progress-bar-fill{height:100%;background:linear-gradient(90deg,#8B5A3C,#C17A3D);border-radius:20px;transition:width 0.6s cubic-bezier(0.4,0,0.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:1rem;color:white;font-weight:600;font-size:0.9rem}
+        
+        .progress-bar-fill::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);animation:shimmer 2s infinite}
+        
+        @keyframes shimmer{0%,100%{transform:translateX(-100%)}50%{transform:translateX(100%)}}
+        
+        /* PHASES */
+        .phases-list{display:grid;gap:1rem}
+        .phase-item{display:flex;align-items:center;gap:1rem;padding:1rem;background:#F5F0E8;border-radius:8px;border-left:4px solid #D4C9B8;transition:all 0.3s}
+        .phase-item.completed{border-left-color:#2C4A3E;background:#E6F4EA}
+        .phase-item.current{border-left-color:var(--c-p);background:#FDFBF7;box-shadow:0 4px 12px rgba(139,90,60,0.15)}
+        
+        .phase-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:700;background:white;border:3px solid #D4C9B8;color:#8B837C}
+        .phase-item.completed .phase-icon{background:#2C4A3E;border-color:#2C4A3E;color:white}
+        .phase-item.current .phase-icon{background:var(--c-p);border-color:var(--c-p);color:white}
+        
+        .phase-content{flex:1}
+        .phase-title{font-weight:600;color:#2A2520;margin-bottom:0.25rem}
+        .phase-subtitle{font-size:0.875rem;color:#8B837C}
+        
+        .phase-status{font-size:0.875rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:12px}
+        .phase-item.completed .phase-status{background:#2C4A3E;color:white}
+        .phase-item.completed .phase-status::before{content:'✓ '}
+        .phase-item.current .phase-status{background:var(--c-p);color:white}
+        .phase-item.current .phase-status::before{content:'➜ '}
+        .phase-item:not(.completed):not(.current) .phase-status{background:#E8DFD0;color:#5A534E}
+        .phase-item:not(.completed):not(.current) .phase-status::before{content:'○ '}
+        
+        /* BOUTONS */
+        .actions{display:flex;gap:1rem;margin-top:2rem}
+        .btn{padding:0.75rem 1.5rem;border-radius:6px;font-weight:600;cursor:pointer;border:none;transition:all 0.3s;text-decoration:none;display:inline-block}
+        .btn-primary{background:var(--c-p);color:white}
+        .btn-primary:hover{background:#6B4228;transform:translateY(-2px)}
+        .btn-secondary{background:#F5F0E8;color:var(--c-p)}
+        .btn-secondary:hover{background:#E8DFD0}
+        
+        /* STATS */
+        .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+        .stat-card{background:#F5F0E8;padding:1.5rem;border-radius:8px;text-align:center}
+        .stat-value{font-size:2rem;font-weight:700;color:var(--c-p);font-family:'Cormorant Garamond',serif}
+        .stat-label{font-size:0.875rem;color:#5A534E;margin-top:0.25rem}
+        
+        @media(max-width:768px){.stats-grid{grid-template-columns:1fr}.phases-list{gap:0.75rem}}
+    </style>
+</head>
+<body>
+<div class="container">
+<div class="progress-container">
+<div class="progress-header">
+<h2>Votre Progression</h2>
+<div class="progress-percentage" id="progressPercentage">0%</div>
+</div>
+<div class="progress-bar-wrapper">
+<div class="progress-bar-fill" id="progressBarFill">0%</div>
+</div>
+<div class="phases-list" id="phasesList"></div>
+<div class="actions">
+<button class="btn btn-primary" onclick="marquerComplete()">✓ Marquer la phase actuelle comme terminée</button>
+<button class="btn btn-secondary" onclick="resetProgress()">⟲ Réinitialiser</button>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-value" id="statCompleted">0</div>
+<div class="stat-label">Phases complétées</div>
+</div>
+<div class="stat-card">
+<div class="stat-value" id="statCurrent">-</div>
+<div class="stat-label">Phase en cours</div>
+</div>
+<div class="stat-card">
+<div class="stat-value" id="statRemaining">6</div>
+<div class="stat-label">Phases restantes</div>
+</div>
+</div>
+<div style="text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid #D4C9B8">
+<a href="index.html" style="color:var(--c-p);text-decoration:none;font-weight:600">← Retour à l'accueil</a>
+</div>
+</div>
+<script>
+// Configuration des phases
+const phases = [
+    { id: 1, title: 'Idéation & Validation', subtitle: '3-4 semaines', url: 'pages/phase1.html' },
+    { id: 2, title: 'Étude de Marché', subtitle: '4-6 semaines', url: 'pages/phase2.html' },
+    { id: 3, title: 'Modèle Économique', subtitle: '2-3 semaines', url: 'pages/phase3.html' },
+    { id: 4, title: 'Juridique & Administratif', subtitle: '2-3 semaines', url: 'pages/phase4.html' },
+    { id: 5, title: 'Prévisionnel Financier', subtitle: '3-4 semaines', url: 'pages/phase5.html' },
+    { id: 6, title: 'Lancement & Pilotage', subtitle: 'En continu', url: 'pages/phase6.html' }
+];
+
+// Classe de gestion de la progression
+class ProgressTracker {
+    constructor() {
+        this.loadProgress();
+    }
+    
+    loadProgress() {
+        const saved = localStorage.getItem('portail_progression');
+        if (saved) {
+            this.data = JSON.parse(saved);
+        } else {
+            this.data = {
+                completedPhases: [],
+                currentPhase: 1,
+                lastUpdate: new Date().toISOString()
+            };
+        }
+    }
+    
+    saveProgress() {
+        this.data.lastUpdate = new Date().toISOString();
+        localStorage.setItem('portail_progression', JSON.stringify(this.data));
+    }
+    
+    markPhaseComplete(phaseId) {
+        if (!this.data.completedPhases.includes(phaseId)) {
+            this.data.completedPhases.push(phaseId);
+            if (this.data.currentPhase === phaseId && phaseId < 6) {
+                this.data.currentPhase = phaseId + 1;
+            }
+            this.saveProgress();
+        }
+    }
+    
+    getProgress() {
+        return {
+            completed: this.data.completedPhases.length,
+            current: this.data.currentPhase,
+            percentage: Math.round((this.data.completedPhases.length / phases.length) * 100),
+            remaining: phases.length - this.data.completedPhases.length
+        };
+    }
+    
+    isPhaseCompleted(phaseId) {
+        return this.data.completedPhases.includes(phaseId);
+    }
+    
+    isCurrentPhase(phaseId) {
+        return this.data.currentPhase === phaseId;
+    }
+    
+    reset() {
+        this.data = {
+            completedPhases: [],
+            currentPhase: 1,
+            lastUpdate: new Date().toISOString()
+        };
+        this.saveProgress();
+    }
+}
+
+// Initialisation
+const tracker = new ProgressTracker();
+
+function renderProgress() {
+    const progress = tracker.getProgress();
+    
+    // Mettre à jour le pourcentage
+    document.getElementById('progressPercentage').textContent = progress.percentage + '%';
+    document.getElementById('progressBarFill').style.width = progress.percentage + '%';
+    document.getElementById('progressBarFill').textContent = progress.percentage + '%';
+    
+    // Mettre à jour les stats
+    document.getElementById('statCompleted').textContent = progress.completed;
+    document.getElementById('statCurrent').textContent = progress.current <= 6 ? progress.current : '✓';
+    document.getElementById('statRemaining').textContent = progress.remaining;
+    
+    // Rendre les phases
+    const phasesList = document.getElementById('phasesList');
+    phasesList.innerHTML = '';
+    
+    phases.forEach(phase => {
+        const isCompleted = tracker.isPhaseCompleted(phase.id);
+        const isCurrent = tracker.isCurrentPhase(phase.id);
+        
+        const phaseDiv = document.createElement('div');
+        phaseDiv.className = 'phase-item';
+        if (isCompleted) phaseDiv.classList.add('completed');
+        if (isCurrent) phaseDiv.classList.add('current');
+        
+        phaseDiv.innerHTML = `
+            <div class="phase-icon">${phase.id}</div>
+            <div class="phase-content">
+                <div class="phase-title">${phase.title}</div>
+                <div class="phase-subtitle">${phase.subtitle}</div>
+            </div>
+            <div class="phase-status">
+                ${isCompleted ? 'Terminée' : isCurrent ? 'En cours' : 'À venir'}
+            </div>
+        `;
+        
+        // Clic pour naviguer vers la phase
+        phaseDiv.style.cursor = 'pointer';
+        phaseDiv.onclick = () => window.location.href = phase.url;
+        
+        phasesList.appendChild(phaseDiv);
+    });
+}
+
+function marquerComplete() {
+    const progress = tracker.getProgress();
+    if (progress.current <= 6) {
+        tracker.markPhaseComplete(progress.current);
+        renderProgress();
+        
+        // Animation de célébration
+        if (progress.current === 6) {
+            setTimeout(() => {
+                alert('🎉 Félicitations ! Vous avez complété toutes les phases du parcours entrepreneurial !');
+            }, 300);
+        }
+    } else {
+        alert('✅ Toutes les phases sont déjà terminées !');
+    }
+}
+
+function resetProgress() {
+    if (confirm('Êtes-vous sûr de vouloir réinitialiser votre progression ?')) {
+        tracker.reset();
+        renderProgress();
+    }
+}
+
+// Fonction exportable pour intégration dans d'autres pages
+function getProgressWidget() {
+    const progress = tracker.getProgress();
+    return `
+        <div style="background:#F5F0E8;padding:1rem;border-radius:8px;margin:2rem 0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+                <strong style="color:#8B5A3C">Votre progression</strong>
+                <span style="font-size:1.5rem;font-weight:700;color:#8B5A3C">${progress.percentage}%</span>
+            </div>
+            <div style="background:#E8DFD0;height:8px;border-radius:10px;overflow:hidden">
+                <div style="background:linear-gradient(90deg,#8B5A3C,#C17A3D);height:100%;width:${progress.percentage}%;transition:width 0.6s"></div>
+            </div>
+            <p style="font-size:0.875rem;color:#5A534E;margin-top:0.5rem">
+                Phase ${progress.current} en cours • ${progress.completed} / ${phases.length} terminées
+            </p>
+        </div>
+    `;
+}
+
+// Rendu initial
+renderProgress();
+
+// Export pour utilisation dans d'autres pages
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { ProgressTracker, getProgressWidget };
+}
+    </script>
+<p><a href="veille-btp.html">Veille BTP</a> · <a href="evaluation.html">Évaluation USBT93</a></p></body>
+</html>
