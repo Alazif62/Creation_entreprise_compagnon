@@ -23,3 +23,4 @@ select{width:100%;font:inherit;padding:12px;border:1px solid #b6a99b;border-radi
 
 .cover-logos{display:flex;gap:18px;align-items:center;margin-bottom:24px}.cover-logos img{height:18mm;width:auto}
 .online-list{padding-left:1.1rem}.online-list li{margin:.45rem 0}.online-list small{display:block;color:#5a534e}.cci-local{margin-top:10px}.cci-local summary{cursor:pointer;color:#754729;font-weight:600}
+.res .res-title{font-weight:700;display:block}.res .res-meta{display:block;color:#5a534e;margin:2px 0 6px}.res p{margin:.3rem 0;font-size:.95rem}.res-note{background:#fbf3e8;border-left:3px solid #c17a3d;padding:6px 8px;border-radius:4px;font-size:.9rem}
