@@ -14,7 +14,7 @@ Guide destiné aux développeurs et aux agents de code qui interviennent sur ce 
 
 1. **Ne jamais casser une sauvegarde existante.** Toute évolution du format de données passe par une migration testée (voir § 5). Les fichiers JSON des promotions précédentes doivent rester importables.
 2. **Rien de non testé sur `main`.** `main` = production. On travaille sur une branche, on ouvre une pull request, les tests GitHub Actions doivent être verts, puis validation humaine.
-3. **Aucun secret, aucune donnée d'étudiant, aucun document protégé dans le dépôt.** Les supports CCI originaux ne sont pas publiés sans autorisation : `methode-cci.html` propose d'abord des ressources officielles en accès libre (`ressources-en-ligne.js`), et ouvre en option l'archive CCI depuis le disque de l'étudiant, sans transfert.
+3. **Aucun secret, aucune donnée d'étudiant, aucun document protégé sans autorisation dans le dépôt.** Les supports CCI de `ressources/cci/` sont diffusés avec l'autorisation de la CCI Artois (déclarée par l'enseignant le 15/12/2026), sans modification ; l'exemple de dossier d'un étudiant n'est pas publié (remplacé par une trame vierge). Chaque support porte une description et, si besoin, une mention « À actualiser » (`window.CCI` dans `projet-data.js`).
 4. **Pas de service payant ni d'abonnement obligatoire.** Pas de dépendance d'exécution côté site ; les outils (Playwright) restent dans `tests/`.
 5. **Ne jamais présenter une simulation comme une donnée réelle** : les cas sont fictifs, les valorisations sont des fourchettes indicatives, l'autoévaluation n'est pas une note officielle.
 6. Langue de l'interface, des commentaires et de la documentation : **français**.
@@ -33,7 +33,8 @@ Guide destiné aux développeurs et aux agents de code qui interviennent sur ce 
 | `atelier-projet.html` + `projet-app.js` + `projet-data.js` + `dossier-extras.js` | Dossier écrit imprimable ; `dossier-extras.js` insère BMC, graphiques et tableaux financiers |
 | `soutenance.html` + `pptx-export.js` + `oral-tools.js` | Support oral, mode présentation, PDF, **export PowerPoint modifiable**, chronomètre, tirage de questions |
 | `evaluation.html` | Grille USBT93 2027, questions d'entraînement, chronomètre et tirage |
-| `methode-cci.html` + `ressources-en-ligne.js`, `veille-btp.html` | Ressources classées par étape CCI (liens officiels en accès libre, archive CCI locale facultative) et veille BTP |
+| `methode-cci.html` + `ressources-en-ligne.js` + `ressources/cci/`, `veille-btp.html` | Supports CCI téléchargeables et liens officiels en accès libre, classés par étape CCI ; veille BTP |
+| `mode-operatoire.html` | Mode opératoire étudiant (imprimable) : principe, première séance, séance type, missions, preuves, équipe, dossier, oral, évaluation, FAQ |
 | `assets/logos/`, `favicon.ico` | Logos Cnam et Compagnons du Tour de France (fournis par l'enseignant), favicon et icône Apple dérivés de l'emblème |
 | `lab-core.js` | Socle commun : lecture/écriture de la sauvegarde, bandeau d'export/effacement, gestion multi-projets |
 | `charts.js` | Graphiques SVG sans bibliothèque (barres, courbe, nuage, radar, matrice des risques) |
