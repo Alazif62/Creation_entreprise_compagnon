@@ -19,32 +19,32 @@ Guide destiné aux développeurs et aux agents de code qui interviennent sur ce 
 5. **Ne jamais présenter une simulation comme une donnée réelle** : les cas sont fictifs, les valorisations sont des fourchettes indicatives, l'autoévaluation n'est pas une note officielle.
 6. Langue de l'interface, des commentaires et de la documentation : **français**.
 
-## 3. Arborescence (état V4, lot 0)
+## 3. Arborescence
 
-| Élément | Rôle | Statut |
-|---|---|---|
-| `index.html` | Accueil ; renvoie vers les missions, le dossier et l'oral | Actif (mélange V1 et V4) |
-| `missions.html` + `missions.js` + `missions.css` | Atelier : 6 missions, 2 cas fictifs, laboratoire financier (3 calculateurs), autoévaluation | **Cœur V4** |
-| `atelier-projet.html` | Dossier écrit imprimable (A4), export/import JSON | **Cœur V3/V4** |
-| `soutenance.html` | 10 diapositives, notes orateur, mode présentation, impression paysage | **Cœur V3/V4** |
-| `evaluation.html` | Grille USBT93 2027 et questions d'entraînement au jury | Actif |
-| `methode-cci.html` | Catalogue des ressources CCI (ouverture locale) | Actif |
-| `veille-btp.html` | Liens de veille économique (FFB, CAPEB, Insee, CERC, Banque de France…) | Actif |
-| `projet-data.js` | Données : 6 phases du dossier (`window.PROJET`), catalogue CCI (`window.CCI`) | Actif |
-| `projet-app.js` | Logique commune dossier / oral / CCI (sauvegarde, impression, import/export) | Actif |
-| `projet.css` | Styles V3/V4, y compris les règles d'impression | Actif |
-| `pages/phase1.html` … `phase6.html` | Cours des six phases (V1) | Actif, liés depuis les missions |
-| `phase1.html` … `phase6.html` (racine) | **Doublons** de `pages/` | Orphelins — à supprimer (lot 1) |
-| `diagnostic.html`, `parcours.html`, `ressources.html`, `temoignages.html` | Pages V1 (menu unifié au lot 0 bis ; `temoignages.html` = récits explicitement fictifs) | À revoir au lot 1 |
-| `progression.html`, `progression-widget.js`, `quiz-phase1.html`, `calculateur-seuil-rentabilite.html` | Pages V1 | Orphelines (aucun lien entrant) |
-| `ressources/` | Fiches téléchargeables (docx, csv, json) | Actif |
-| `Previsionnel_Financier_3ans.xlsx` | Modèle Excel lié depuis la mission 5 | Actif |
-| `README*.md`, `GUIDE_*.md`, `*.md` racine | Notes des versions successives | Historique — à déplacer dans `docs/historique/` |
-| `tests/` | Tests automatisés (Playwright), serveur local, vérificateur de liens | Outillage, non utilisé par le site |
-| `docs/audit/` | Rapport d'audit et feuille de route | Documentation |
-| `.github/workflows/` | Intégration continue (tests à chaque PR, liens externes chaque semaine) | Outillage |
+| Élément | Rôle |
+|---|---|
+| `index.html` | Accueil (style V1) : entrée vers l'espace projet et les modules |
+| `projet.html` + `projet.js` | Espace projet : plusieurs projets, identification, membres, progression, alertes, journal de bord, contributions, bibliothèque des preuves |
+| `missions.html` + `missions.js` + `missions.css` | Six missions, deux cas fictifs, trois calculateurs rapides, autoévaluation |
+| `outils.html` + `outils.js` | PESTEL, cinq forces, SWOT/TOWS, concurrence et positionnement, BMC graphique, multicritères, associés, risques, plan à 100 jours |
+| `finances.html` + `finances.js` | Laboratoire financier (interface) |
+| `finance-model.js` | **Moteur financier en fonctions pures** (navigateur et Node) : capacité, coût horaire, prix de revient, compte de résultat 3 ans, seuil, plan de financement, BFR, trésorerie mensuelle, échéanciers, sensibilité, scénarios |
+| `jeu.html` + `jeu.js` + `jeu-events.js` | Serious game : 11 événements, graine reproductible, conséquences calculées par `finance-model.js` |
+| `atelier-projet.html` + `projet-app.js` + `projet-data.js` + `dossier-extras.js` | Dossier écrit imprimable ; `dossier-extras.js` insère BMC, graphiques et tableaux financiers |
+| `soutenance.html` + `pptx-export.js` + `oral-tools.js` | Support oral, mode présentation, PDF, **export PowerPoint modifiable**, chronomètre, tirage de questions |
+| `evaluation.html` | Grille USBT93 2027, questions d'entraînement, chronomètre et tirage |
+| `methode-cci.html`, `veille-btp.html` | Ressources CCI (ouverture locale) et veille BTP |
+| `lab-core.js` | Socle commun : lecture/écriture de la sauvegarde, bandeau d'export/effacement, gestion multi-projets |
+| `charts.js` | Graphiques SVG sans bibliothèque (barres, courbe, nuage, radar, matrice des risques) |
+| `lab.css`, `projet.css`, `missions.css` | Styles des pages V3/V4 et des modules |
+| `fonts/` | Polices Cormorant Garamond et Work Sans hébergées localement (licence OFL) |
+| `vendor/pptxgen.bundle.js` | PptxGenJS 4.0.1 (licence MIT, inclut JSZip) — seule bibliothèque tierce, utilisée uniquement par l'export PowerPoint |
+| `diagnostic.html`, `parcours.html`, `ressources.html`, `temoignages.html`, `pages/phase1-6.html` | Pages de cours V1 (menu unifié) ; `temoignages.html` = récits explicitement fictifs |
+| `ressources/`, `Previsionnel_Financier_3ans.xlsx` | Fichiers téléchargeables |
+| `tests/` | Tests unitaires (`node:test`) et de bout en bout (Playwright), serveur local, vérificateur de liens |
+| `docs/` | Audit, feuille de route, notes historiques des versions (`docs/historique/`) |
 
-Les deux familles de pages coexistent : **style V1** (CSS en ligne, menu « Accueil | Diagnostic | Parcours… ») et **style V3/V4** (`projet.css`, menu « Atelier de missions | Mon dossier | Mon oral… »). L'unification est prévue au lot 1.
+Les nouvelles pages sont générées avec la même structure (en-tête, menu, `lab-core.js` en premier script). Le menu principal est identique sur toutes les pages V3/V4 ; les pages V1 gardent leur barre de navigation propre avec les mêmes destinations.
 
 ## 4. Modèle de données
 
@@ -72,7 +72,20 @@ Conventions d'identifiants dans `fields` :
 | `calcul_capacite`, `calcul_financement`, `calcul_reprise` | transfert calcul → dossier | — |
 | `auto_<bloc 0-2>_<critère>` | autoévaluation | `auto_2_6` |
 
-Autres clés rencontrées : `portail_progression` (V1, `progression.html`). Le format des versions **V2.17** publiées sur Netlify jusqu'ici n'a pas encore été audité (sources non disponibles dans le dépôt) : à vérifier avant toute bascule de production.
+Clés ajoutées par les modules (toutes dans `fields`, sous forme de chaînes ; les structures sont des chaînes JSON) :
+
+| Clé | Contenu |
+|---|---|
+| `_projet_id` | Identifiant interne du projet (multi-projets) |
+| `membres` | JSON `[{nom, role}]` ; `nom` reste synchronisé (liste séparée par des virgules) |
+| `journal_entries`, `preuves_lib` | JSON du journal de bord et de la bibliothèque des preuves |
+| `tool_<id>` | État complet d'un outil (`pestel`, `porter`, `swot`, `positionnement`, `bmc`, `multicriteres`, `associes`, `risques`, `plan100`) |
+| `outil_<id>` | Synthèse transférée au dossier (outils, `finances`, `jeu`) — rubriques du dossier déclarées dans `projet-data.js` |
+| `_exclure_<id>` | `"1"` si l'étudiant exclut cette preuve ou synthèse du dossier imprimé |
+| `fin_hyp`, `fin_interpretation`, `fin_decision` | Hypothèses du laboratoire financier (JSON, format de `FIN.defaults()`) et conclusions |
+| `jeu_courant`, `jeu_parties`, `jeu_bilan` | Partie en cours, historique des parties terminées, enseignements |
+
+Hors de la clé principale : `compagnons.projets` (projets inactifs `{id: {nom, data, maj}}`) et `compagnons.meta` (date du dernier export, travail non exporté). Ancienne clé V1 : `portail_progression` (page supprimée, clé ignorée). Le format des versions **V2.17** publiées sur Netlify n'a pas encore été audité.
 
 Import JSON (`projet-app.js`) : refuse tout fichier dont `version !== 2`, filtre les valeurs non textuelles, demande confirmation, télécharge d'abord le travail en cours (`avant-import-<projet>-<date>.json`) et le garde sous `compagnons.projet.v2.avant-import`, puis **remplace** les saisies du navigateur.
 
@@ -102,7 +115,7 @@ Tant que Netlify n'est pas relié au dépôt, la production reste le déploiemen
 cd tests
 npm ci
 npx playwright install chromium     # une seule fois
-npm test                            # liens internes + tests navigateur
+npm test                            # liens internes + tests unitaires + tests navigateur
 # Avec un Chrome déjà installé :
 CHROME_PATH=/usr/bin/google-chrome npm test
 ```
@@ -110,13 +123,17 @@ CHROME_PATH=/usr/bin/google-chrome npm test
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tools/check-links.mjs` | Tous les liens internes `href`/`src` pointent vers un fichier existant |
+| `unit/finance.test.cjs` | Moteur financier : échéancier, IS, soldes intermédiaires, coût horaire, seuil (résultat nul au seuil), trésorerie, plan de financement, scénarios, absence de NaN |
+| `unit/jeu.test.cjs` | Serious game : reproductibilité par graine, événements conditionnels, validité de toutes les options |
 | `e2e/pages.spec.js` | Chaque page se charge sans erreur JavaScript, `lang="fr"`, titre présent |
 | `e2e/navigation.spec.js` | Ancres générées par JS, liens des missions, bascule création/reprise |
-| `e2e/sauvegarde.spec.js` | Persistance, clé partagée, transfert mission → dossier, export/import JSON, fichiers refusés sans perte, stockage corrompu |
-| `e2e/calculs.spec.js` | Valeurs de référence des trois calculateurs (cas création et reprise), contrôles de saisie |
-| `e2e/impression.spec.js` | Dossier A4 (couverture, chapitres, filtres création/reprise/équipe), diapositives, notes orateur non imprimées |
+| `e2e/sauvegarde.spec.js` | Persistance, clé partagée, transferts, export/import JSON, fichiers refusés sans perte, stockage corrompu, copie avant import |
+| `e2e/calculs.spec.js` | Valeurs de référence des calculateurs des missions |
+| `e2e/impression.spec.js` | Dossier A4, filtres création/reprise/équipe, diapositives, notes orateur non imprimées |
 | `e2e/evaluation.spec.js` | Grille 20/20/20, réactivité 8/20, moyenne des trois notes, caractère indicatif |
-| `e2e/responsive.spec.js` | Absence de débordement horizontal à 360 px (défauts connus marqués `test.fail`) |
+| `e2e/contenus.spec.js` | Corrections réglementaires et récits fictifs (non-régression) |
+| `e2e/modules.spec.js` | Bandeau de sauvegarde, effacement, absence de requêtes tierces, multi-projets, journal, preuves, outils, laboratoire financier, serious game, chronomètre, tirage, export PowerPoint |
+| `e2e/responsive.spec.js` | Absence de débordement horizontal à 360 px |
 
 Règles : tout correctif ou toute fonctionnalité arrive avec son test ; un défaut connu non corrigé est documenté par `test.fail` avec la raison ; les tests n'appellent jamais Internet (requêtes externes bloquées).
 

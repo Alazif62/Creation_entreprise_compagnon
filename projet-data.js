@@ -5,3 +5,17 @@ window.CCI=[{"name": "Business Model Canvas exemplaire vierge.docx", "phase": 3,
 window.PROJET.forEach((phase,i)=>["creation","reprise"].forEach(mode=>phase.champs.push({id:`preuve_mission_${mode}_${i+1}`,titre:"Preuve et décision de la mission "+(i+1),aide:"Synthèse transférée depuis l’atelier de missions. Relisez-la et distinguez les données réelles des hypothèses.",mode})));
 window.PROJET[2].champs.push({id:"calcul_capacite",titre:"Calcul de capacité et de rentabilité",aide:"Résultat transféré du laboratoire ; à rapprocher du devis et des heures productives."});
 window.PROJET[4].champs.push({id:"calcul_financement",titre:"Simulation de financement et de retard client",aide:"Résultat du laboratoire ; à compléter par le budget de trésorerie mensuel."},{id:"calcul_reprise",titre:"Simulation de valeur des titres",aide:"Hypothèses de valorisation, à corroborer par un audit.",mode:"reprise"});
+
+// Améliorations : synthèses des outils, du laboratoire financier et du serious game (transférées depuis leurs pages).
+[[0, 'outil_multicriteres', 'Choix argumenté : matrice multicritères', 'Synthèse transférée depuis les outils (options, critères pondérés, décision).'],
+ [1, 'outil_pestel', 'Analyse PESTEL', 'Constats datés et sourcés, opportunités et menaces, décision.'],
+ [1, 'outil_porter', 'Cinq forces de Porter', 'Intensité des forces et attractivité du secteur (graphique imprimé).'],
+ [1, 'outil_swot', 'SWOT et matrice TOWS', 'Diagnostic croisé et options stratégiques retenues.'],
+ [1, 'outil_positionnement', 'Concurrence et positionnement', 'Concurrents comparés et carte de positionnement (graphique imprimé).'],
+ [2, 'outil_bmc', 'Business Model Canvas', 'Le canevas graphique est imprimé avec le dossier.'],
+ [3, 'outil_risques', 'Matrice des risques', 'Risques évalués, mesures et responsables (matrice imprimée).'],
+ [3, 'outil_associes', 'Répartition des responsabilités entre associés', 'Apports, temps consacré et domaines de responsabilité.', 'groupe'],
+ [4, 'outil_finances', 'Prévisionnel financier (laboratoire)', 'Synthèse et décision ; les tableaux et graphiques du prévisionnel sont imprimés avec le dossier.'],
+ [4, 'outil_jeu', 'Serious game : décisions face aux aléas', 'Événements, décisions justifiées et conséquences chiffrées.'],
+ [5, 'outil_plan100', 'Plan d’action à 100 jours', 'Actions par jalon, responsables et indicateurs.'],
+].forEach(([phase, id, titre, aide, mode]) => window.PROJET[phase].champs.push(Object.assign({ id, titre, aide, outil: true }, mode ? { mode } : {})));

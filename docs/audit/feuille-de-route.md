@@ -66,3 +66,11 @@ Aucune refonte n'est engagée avant validation de cette feuille de route et des 
 |---|---|---|
 | 14/12/2026 | 0 | Audit, 72 tests, intégration continue, AGENTS.md (PR #1) |
 | 14/12/2026 | 0 bis (partiel) | Contenus C1 à C4 corrigés (récits fictifs étiquetés, SPI, RNE, qualification), statistique « 30+ ressources » retirée, débordements mobiles corrigés, menus V1 unifiés avec lien « Missions », téléchargement automatique du travail en cours avant un import (S1), conservation d'une sauvegarde illisible (S3), noms de fichiers d'export datés (S7) ; 78 tests |
+| 14/12/2026 | Améliorations (lots 1, 2, 3, 5, 8, 9 — premières versions) | Espace projet multi-projets (journal, contributions, preuves liées aux critères, alertes) ; bandeau de sauvegarde et effacement ; 9 outils d'analyse avec décision et transfert ; laboratoire financier 3 ans (moteur testé unitairement) ; serious game reproductible (11 événements) ; graphiques et BMC dans le dossier, sélection des preuves, numéros de page ; export PowerPoint modifiable ; chronomètre et tirage de questions ; polices locales ; ménage des pages orphelines ; 96 tests navigateur + 14 tests unitaires |
+
+### Reste à faire
+- **Lot 0 bis** : comparer avec la V2.17 (archive Netlify) et migrer ses sauvegardes ; relier Netlify au dépôt.
+- **Lot 4** : parcours de reprise complet (3 exercices, retraitements détaillés, plusieurs méthodes de valorisation, capacité de remboursement d'une holding).
+- **Lot 6** : dossiers complets des deux cas (devis, documents techniques, comptes) et corrigés séparés hors du site public.
+- **Lot 7** : centre de ressources classé par mission (ADEME, OPPBTP, Légifrance, Le Moniteur à ajouter).
+- Relecture pédagogique des montants fictifs du serious game et des hypothèses par défaut.

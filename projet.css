@@ -5,3 +5,18 @@ select{width:100%;font:inherit;padding:12px;border:1px solid #b6a99b;border-radi
 
 /* Correctif mobile (lot 0 bis) : les tableaux défilent horizontalement au lieu de déborder */
 @media(max-width:600px){table{display:block;overflow-x:auto;max-width:100%}}
+
+/* Améliorations de l'impression du dossier : logo, numéros de page, tableaux et graphiques */
+.cover-logo{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#8B5A3C,#C17A3D);position:relative;margin-bottom:18px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cover-logo::before,.cover-logo::after{content:'';position:absolute;top:50%;left:50%;width:60%;height:3px;background:#fff}
+.cover-logo::before{transform:translate(-50%,-50%) rotate(45deg)}.cover-logo::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.check{display:inline-flex;align-items:center;gap:6px;font-weight:600;margin-top:6px}.check input{width:auto}
+@media print{
+  @page{@bottom-right{content:"Page " counter(page) " / " counter(pages);font:9pt 'Work Sans',system-ui,sans-serif;color:#666}}
+  @page:first{@bottom-right{content:none}}
+  #printed .num-table{font-size:9.5pt;margin:6px 0 12px}#printed .num-table th,#printed .num-table td{padding:4px 6px}
+  #printed .chart{max-width:150mm}#printed .chart.compact{max-width:105mm}
+  #printed h4{margin:10px 0 4px;color:#754729}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media print{#printed tr{break-inside:avoid}#printed table{break-inside:auto}}

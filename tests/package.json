@@ -6,8 +6,9 @@
   "scripts": {
     "serve": "node tools/serve.mjs",
     "links": "node tools/check-links.mjs",
-    "test": "npm run links && playwright test",
-    "test:headed": "playwright test --headed"
+    "test": "npm run links && npm run unit && playwright test",
+    "test:headed": "playwright test --headed",
+    "unit": "node --test \"unit/*.test.cjs\""
   },
   "devDependencies": {
     "@playwright/test": "1.66.0"
